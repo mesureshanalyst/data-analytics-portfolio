@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2e">
+  <meta name="description" content="Interactive, locally hosted hotel booking analytics dashboard.">
+  <title>Hotel Booking &amp; Revenue Intelligence</title>
+  <style>
+    :root {
+      --ink: #17263b;
+      --muted: #64748b;
+      --subtle: #8a97a8;
+      --line: #e6ebf1;
+      --paper: #f4f7fb;
+      --white: #ffffff;
+      --navy: #101c2e;
+      --navy-2: #1a2c43;
+      --blue: #2874c8;
+      --blue-soft: #eaf3ff;
+      --teal: #0e9b91;
+      --teal-soft: #e9f8f6;
+      --amber: #d78a28;
+      --red: #c85a63;
+      --shadow: 0 8px 26px rgba(24, 43, 69, .055);
+      --radius: 15px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 14px; }
+    button, select { font: inherit; }
+    .topbar { background: var(--navy); color: white; padding: 21px clamp(18px, 4vw, 58px) 25px; }
+    .topbar-inner { max-width: 1500px; margin: 0 auto; }
+    .brandline { display:flex; align-items:center; gap:10px; color:#b8c8db; font-size:11px; text-transform:uppercase; letter-spacing:.13em; font-weight:750; }
+    .brand-mark { width:27px; height:27px; border:1px solid rgba(255,255,255,.25); border-radius:8px; display:grid; place-items:center; background:rgba(255,255,255,.08); }
+    .brand-mark svg { width:16px; height:16px; }
+    .hero { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-top:21px; }
+    h1 { font-size:clamp(25px, 3.2vw, 39px); line-height:1.12; letter-spacing:-.04em; margin:0; font-weight:760; }
+    .hero-sub { margin:10px 0 0; color:#bdcad9; font-size:13px; line-height:1.6; max-width:760px; }
+    .hero-meta { color:#b8c8db; font-size:11px; line-height:1.65; text-align:right; min-width:190px; }
+    .hero-meta strong { color:#fff; font-size:12px; font-weight:650; }
+    main { max-width:1500px; margin:0 auto; padding:23px clamp(14px, 3.5vw, 52px) 48px; }
+    .filterbar { display:flex; align-items:end; flex-wrap:wrap; gap:12px; background:#fff; border:1px solid var(--line); padding:14px 16px; border-radius:var(--radius); box-shadow:var(--shadow); }
+    .filter { min-width:155px; flex:1 1 175px; }
+    .filter label { display:block; font-size:10px; letter-spacing:.09em; text-transform:uppercase; font-weight:800; color:#718096; margin:0 0 7px 2px; }
+    .filter select { width:100%; min-height:38px; border:1px solid #dfe6ee; background:#fbfcfe; border-radius:8px; padding:0 11px; color:var(--ink); outline:none; }
+    .filter select:focus { border-color:#6aa1db; box-shadow:0 0 0 3px rgba(40,116,200,.12); }
+    .reset-btn { min-height:38px; border:1px solid #dfe6ee; border-radius:8px; padding:0 14px; background:#fff; color:#40536a; font-weight:650; cursor:pointer; }
+    .reset-btn:hover { background:#f6f9fc; border-color:#c8d3df; }
+    .status-line { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:11px; margin:12px 2px 18px; }
+    .status-line .live { display:inline-flex; align-items:center; gap:7px; }
+    .live-dot { width:7px; height:7px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 3px var(--teal-soft); }
+    .kpi-grid { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:12px; margin-bottom:15px; }
+    .kpi { position:relative; background:#fff; border:1px solid var(--line); border-radius:13px; padding:16px 16px 15px; min-height:116px; box-shadow:var(--shadow); overflow:hidden; }
+    .kpi:before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:#8aaed4; }
+    .kpi:nth-child(2):before { background:var(--red); }
+    .kpi:nth-child(3):before { background:var(--teal); }
+    .kpi:nth-child(4):before { background:#8b9bc1; }
+    .kpi:nth-child(5):before { background:var(--amber); }
+    .kpi:nth-child(6):before { background:#567db9; }
+    .kpi-label { color:#697a8f; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.075em; line-height:1.35; min-height:27px; }
+    .kpi-value { margin-top:6px; color:#17263b; font-size:clamp(20px, 2vw, 28px); letter-spacing:-.045em; font-weight:760; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .kpi-note { margin-top:5px; font-size:10px; line-height:1.4; color:#8a97a8; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin:26px 2px 12px; }
+    .section-heading h2 { font-size:15px; margin:0; letter-spacing:-.02em; }
+    .section-heading p { margin:5px 0 0; color:var(--muted); font-size:11px; }
+    .insight-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:11px; }
+    .insight { background:linear-gradient(145deg,#fff,#fbfdff); border:1px solid var(--line); border-radius:12px; padding:13px 15px; min-height:91px; }
+    .insight-kicker { color:var(--blue); text-transform:uppercase; letter-spacing:.08em; font-size:9px; font-weight:850; }
+    .insight p { margin:7px 0 0; font-size:11px; color:#4f6075; line-height:1.55; }
+    .tabs { display:flex; gap:5px; border-bottom:1px solid #dce4ed; margin:29px 0 17px; overflow-x:auto; }
+    .tab { flex:0 0 auto; border:0; background:transparent; color:#6b7b90; font-weight:700; font-size:12px; padding:12px 15px 13px; cursor:pointer; border-bottom:2px solid transparent; }
+    .tab:hover { color:var(--ink); }
+    .tab.active { color:#1e65aa; border-bottom-color:#2874c8; }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .grid-2 { display:grid; grid-template-columns:1.45fr 1fr; gap:14px; margin-bottom:14px; }
+    .grid-equal { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:14px; }
+    .panel { min-width:0; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:17px 18px 15px; box-shadow:var(--shadow); }
+    .panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .panel h3 { margin:0; font-size:13px; letter-spacing:-.015em; }
+    .panel-sub { color:#8190a3; font-size:10px; line-height:1.5; margin-top:5px; }
+    .panel-tag { white-space:nowrap; color:#6e8096; background:#f2f6fa; border-radius:100px; padding:5px 8px; font-size:9px; font-weight:750; }
+    .chart { width:100%; min-height:250px; display:flex; align-items:center; justify-content:center; }
+    .chart svg { width:100%; height:auto; overflow:visible; }
+    .chart-empty { color:#97a3b2; font-size:12px; text-align:center; padding:50px 10px; }
+    .table-wrap { width:100%; overflow-x:auto; }
+    table { border-collapse:collapse; width:100%; font-size:11px; }
+    th { text-align:left; color:#728197; font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:10px 9px; background:#f7f9fc; border-bottom:1px solid var(--line); white-space:nowrap; }
+    td { padding:10px 9px; border-bottom:1px solid #eef2f6; color:#405168; white-space:nowrap; }
+    tbody tr:last-child td { border-bottom:0; }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .table-note { color:#8b98a8; font-size:10px; margin:10px 0 0; line-height:1.5; }
+    .quality-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:14px; }
+    .quality-stat { border-radius:12px; padding:14px 16px; background:#fff; border:1px solid var(--line); }
+    .quality-stat .label { color:#74849a; text-transform:uppercase; letter-spacing:.07em; font-size:9px; font-weight:800; }
+    .quality-stat .value { font-size:23px; font-weight:760; letter-spacing:-.04em; margin-top:5px; }
+    .quality-stat .note { color:#8b98a8; font-size:10px; margin-top:3px; }
+    .method-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:17px; }
+    .method { border:1px solid var(--line); background:#fbfcfe; border-radius:10px; padding:12px 14px; }
+    .method strong { display:block; font-size:11px; margin-bottom:5px; }
+    .method p { margin:0; color:#68788d; font-size:10px; line-height:1.6; }
+    .footer { margin-top:28px; padding-top:17px; border-top:1px solid #dce4ed; color:#8290a1; font-size:10px; line-height:1.65; }
+    .footer strong { color:#516277; }
+    .error { display:none; margin:0 0 16px; border:1px solid #efc6c8; background:#fff5f5; color:#9d3e48; padding:13px 15px; border-radius:10px; line-height:1.5; font-size:12px; white-space:pre-wrap; }
+    .loading { opacity:.55; pointer-events:none; }
+    @media (max-width:1180px) { .kpi-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .insight-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:800px) { .hero { align-items:flex-start; flex-direction:column; gap:12px; } .hero-meta { text-align:left; } .grid-2,.grid-equal,.grid-3 { grid-template-columns:1fr; } .quality-strip { grid-template-columns:1fr; } .method-grid { grid-template-columns:1fr; } }
+    @media (max-width:560px) { .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .insight-grid { grid-template-columns:1fr; } .topbar { padding-top:17px; } .panel { padding:14px 12px; } .status-line { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brandline">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 17.5 9.1 12l3.2 3.1L20 6.5" stroke="#8ed8d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 6.5H20v4.6" stroke="#8ed8d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>Business intelligence / portfolio case study 01</span>
+      </div>
+      <div class="hero">
+        <div>
+          <h1>Hotel Booking &amp; Revenue Intelligence</h1>
+          <p class="hero-sub">A decision-focused view of booking demand, cancellation patterns, customer mix and data reliability across two hotel types.</p>
+        </div>
+        <div class="hero-meta"><strong>HOTEL BOOKING DEMAND DATASET</strong><br><span id="hero-range">Loading data coverage…</span><br><span>119,390 source booking observations expected</span></div>
+      </div>
+    </div>
+  </header>
+  <main id="app">
+    <div id="error" class="error" role="alert"></div>
+    <section class="filterbar" aria-label="Dashboard filters">
+      <div class="filter"><label for="filter-hotel">Hotel</label><select id="filter-hotel"><option>All</option></select></div>
+      <div class="filter"><label for="filter-year">Arrival year</label><select id="filter-year"><option>All</option></select></div>
+      <div class="filter"><label for="filter-segment">Market segment</label><select id="filter-segment"><option>All</option></select></div>
+      <button id="reset-filters" class="reset-btn" type="button">Reset filters</button>
+    </section>
+    <div class="status-line">
+      <span class="live"><span class="live-dot"></span><span id="record-context">Connecting to the local SQLite dataset…</span></span>
+      <span id="updated-at">Dashboard values refresh when filters change</span>
+    </div>
+
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi"><div class="kpi-label">Booking records</div><div class="kpi-value" id="kpi-bookings">—</div><div class="kpi-note">One row per booking record</div></article>
+      <article class="kpi"><div class="kpi-label">Cancellation rate</div><div class="kpi-value" id="kpi-cancel">—</div><div class="kpi-note" id="kpi-cancel-note">Known source flags only</div></article>
+      <article class="kpi"><div class="kpi-label">Completed stays</div><div class="kpi-value" id="kpi-completed">—</div><div class="kpi-note">Reservation status: Check-Out</div></article>
+      <article class="kpi"><div class="kpi-label">Average lead time</div><div class="kpi-value" id="kpi-lead">—</div><div class="kpi-note">Days between booking and arrival</div></article>
+      <article class="kpi"><div class="kpi-label">Average booked nights</div><div class="kpi-value" id="kpi-nights">—</div><div class="kpi-note">Includes cancelled reservations</div></article>
+      <article class="kpi"><div class="kpi-label">Room-revenue proxy</div><div class="kpi-value" id="kpi-revenue">—</div><div class="kpi-note" id="kpi-revenue-note">Source units · eligible stays only</div></article>
+    </section>
+
+    <div class="section-heading"><div><h2>Signals worth investigating</h2><p>Automatically recalculated observations for the current filter selection — descriptive, not causal.</p></div></div>
+    <section id="insights" class="insight-grid" aria-live="polite"></section>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" data-tab="overview" type="button">Executive overview</button>
+      <button class="tab" data-tab="demand" type="button">Demand &amp; seasonality</button>
+      <button class="tab" data-tab="segments" type="button">Segments &amp; channels</button>
+      <button class="tab" data-tab="cancellations" type="button">Cancellation diagnostics</button>
+      <button class="tab" data-tab="quality" type="button">Data reliability</button>
+    </nav>
+
+    <section class="tab-panel active" id="panel-overview">
+      <div class="grid-2">
+        <article class="panel"><div class="panel-head"><div><h3>Arrival demand over time</h3><div class="panel-sub">Monthly booking records, split by hotel. Partial years remain visible.</div></div><span class="panel-tag">Volume</span></div><div id="overview-monthly" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Reservation outcomes</h3><div class="panel-sub">Terminal status recorded in the source dataset.</div></div><span class="panel-tag">Mix</span></div><div id="overview-outcomes" class="chart"></div><p class="table-note">The cancellation KPI above uses the separate binary source flag. Any disagreement between that flag and terminal status is shown in Data Reliability.</p></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>Hotel scorecard</h3><div class="panel-sub">Side-by-side performance using consistent booking-level denominators.</div></div><span class="panel-tag">Comparison</span></div><div id="overview-hotels" class="table-wrap"></div></article>
+    </section>
+
+    <section class="tab-panel" id="panel-demand">
+      <div class="grid-2">
+        <article class="panel"><div class="panel-head"><div><h3>Monthly booking demand</h3><div class="panel-sub">Count of bookings by arrival month and hotel.</div></div><span class="panel-tag">Seasonality</span></div><div id="demand-monthly" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Arrival weekday profile</h3><div class="panel-sub">Booking count by weekday of arrival.</div></div><span class="panel-tag">Calendar</span></div><div id="demand-weekdays" class="chart"></div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>Length-of-stay distribution</h3><div class="panel-sub">Booking count by total nights reserved. Cancelled reservations remain in the booked-duration view.</div></div><span class="panel-tag">Stay profile</span></div><div id="demand-stays" class="chart"></div></article>
+    </section>
+
+    <section class="tab-panel" id="panel-segments">
+      <div class="grid-2">
+        <article class="panel"><div class="panel-head"><div><h3>Market segment contribution</h3><div class="panel-sub">Booking volume by source market-segment category.</div></div><span class="panel-tag">Demand mix</span></div><div id="segment-volume" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Distribution channel contribution</h3><div class="panel-sub">Booking volume by the channel recorded in the source.</div></div><span class="panel-tag">Channel mix</span></div><div id="channel-volume" class="chart"></div></article>
+      </div>
+      <div class="grid-equal">
+        <article class="panel"><div class="panel-head"><div><h3>Origin-country mix</h3><div class="panel-sub">Largest country-code groups; missing origin remains visible.</div></div><span class="panel-tag">Top 12</span></div><div id="country-volume" class="chart"></div><p class="table-note">Country values are source codes. This is not a map of precise guest locations.</p></article>
+        <article class="panel"><div class="panel-head"><div><h3>Segment performance table</h3><div class="panel-sub">Counts, outcomes and cancellation denominators.</div></div><span class="panel-tag">Detail</span></div><div id="segment-table" class="table-wrap"></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-cancellations">
+      <div class="grid-2">
+        <article class="panel"><div class="panel-head"><div><h3>Cancellation rate by booking lead time</h3><div class="panel-sub">Cancelled source flags divided by known cancellation flags.</div></div><span class="panel-tag">Rate</span></div><div id="cancel-lead" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Cancellation rate by market segment</h3><div class="panel-sub">Groups with small denominators should be interpreted cautiously.</div></div><span class="panel-tag">Rate</span></div><div id="cancel-segment" class="chart"></div></article>
+      </div>
+      <div class="grid-equal">
+        <article class="panel"><div class="panel-head"><div><h3>Cancellation rate by deposit policy</h3><div class="panel-sub">Observed association only; no causal claim.</div></div><span class="panel-tag">Policy</span></div><div id="cancel-deposit" class="chart"></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Cancellation rate by distribution channel</h3><div class="panel-sub">Rates are paired with booking volume in the tooltip/table.</div></div><span class="panel-tag">Channel</span></div><div id="cancel-channel" class="chart"></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-quality">
+      <div class="quality-strip">
+        <article class="quality-stat"><div class="label">Rows in current selection</div><div class="value" id="quality-total">—</div><div class="note">Filtered booking records</div></article>
+        <article class="quality-stat"><div class="label">Rows with tracked issues</div><div class="value" id="quality-rows">—</div><div class="note">At least one tracked quality flag</div></article>
+        <article class="quality-stat"><div class="label">Tracked issue categories</div><div class="value" id="quality-categories">—</div><div class="note">A row can have more than one issue</div></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><h3>Data-quality exceptions</h3><div class="panel-sub">Counts of flagged rows, not mutually exclusive categories.</div></div><span class="panel-tag">Audit view</span></div><div id="quality-table" class="table-wrap"></div><div id="quality-chart" class="chart"></div></article>
+      <div class="method-grid">
+        <div class="method"><strong>Preserve before excluding</strong><p>The cleaning pipeline retains source rows and flags anomalies. The dashboard does not silently replace missing cancellation flags, dates or categories.</p></div>
+        <div class="method"><strong>Cancellation definition</strong><p>Cancellation rate = source rows with <code>is_canceled = 1</code> divided by rows with a non-missing source cancellation flag. Missing flags are excluded from the denominator.</p></div>
+        <div class="method"><strong>Terminal status is separate</strong><p>Check-Out, Canceled and No-Show are distinct source terminal statuses. A mismatch between status and the binary cancellation flag is reported, not automatically reconciled.</p></div>
+        <div class="method"><strong>Revenue and occupancy limits</strong><p>ADR × nights is an analytical room-revenue proxy for eligible completed stays. Occupancy and RevPAR are not calculated because available-room inventory is absent.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>Source &amp; scope.</strong> Hotel Booking Demand datasets, Antonio, N., de Almeida, A., &amp; Nunes, L. (2019), <em>Data in Brief</em>, 22, 41–49. <a href="https://doi.org/10.1016/j.dib.2018.11.126" target="_blank" rel="noopener">https://doi.org/10.1016/j.dib.2018.11.126</a>. Historical booking observations from a resort hotel and a city hotel in Portugal; the published study covers arrivals from July 2015 to August 2017.
+      <br><strong>Interpretation.</strong> This is a descriptive historical analysis, not a current trading report, forecast or causal study. Booking count is not guest count. Revenue is labelled as a proxy in source units. Occupancy, profit, customer lifetime value and causal policy effects are not inferred.
+      <br><strong>Privacy.</strong> The dashboard runs locally at 127.0.0.1 and opens the SQLite database read-only. It does not upload data to a service.
+    </footer>
+  </main>
+<script>
+(() => {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const number = (v, digits=0) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? '—' : Number(v).toLocaleString('en-GB', {maximumFractionDigits:digits, minimumFractionDigits:digits});
+  const compact = (v) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? '—' : new Intl.NumberFormat('en-GB', {notation:'compact', maximumFractionDigits:1}).format(Number(v));
+  const pct = (v) => (v === null || v === undefined || !Number.isFinite(Number(v))) ? '—' : `${Number(v).toFixed(1)}%`;
+  const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const colorSet = ['#2874c8','#0e9b91','#d78a28','#7b83c6','#c85a63','#6c9d73','#8293aa'];
+  let currentData = null;
+
+  function setText(id, value) { $(id).textContent = value; }
+  function showError(message) { const box=$('error'); box.textContent=message; box.style.display='block'; }
+  function hideError() { $('error').style.display='none'; }
+  function chartEmpty(id, message='No records for this filter selection.') { $(id).innerHTML=`<div class="chart-empty">${escapeHtml(message)}</div>`; }
+  function renderBar(id, rows, valueKey, options={}) {
+    const target=$(id); if (!rows || !rows.length) return chartEmpty(id);
+    const labelKey=options.labelKey || 'label';
+    const data=rows.filter(r => Number.isFinite(Number(r[valueKey]))).slice(0, options.maxItems || 12);
+    if (!data.length) return chartEmpty(id);
+    const W=760, left=options.rate?190:190, right=70, rowH=31, top=13, bottom=12;
+    const H=Math.max(150, top+bottom+data.length*rowH), plotW=W-left-right;
+    const max=Math.max(1, ...data.map(r=>Number(r[valueKey])));
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizontal bar chart">`;
+    data.forEach((r,i)=>{
+      const y=top+i*rowH, val=Number(r[valueKey]), width=Math.max(1,plotW*val/max);
+      const label=String(r[labelKey] ?? '(Missing)');
+      const color=options.color || colorSet[i%colorSet.length];
+      svg+=`<text x="${left-12}" y="${y+15}" text-anchor="end" font-size="11" fill="#596a80">${escapeHtml(label.length>25?label.slice(0,23)+'…':label)}</text>`;
+      svg+=`<rect x="${left}" y="${y+3}" width="${plotW}" height="13" rx="6.5" fill="#f0f3f7"/>`;
+      svg+=`<rect x="${left}" y="${y+3}" width="${width}" height="13" rx="6.5" fill="${color}" opacity=".92"><title>${escapeHtml(label)}: ${escapeHtml(options.formatter?options.formatter(val):number(val))}</title></rect>`;
+      svg+=`<text x="${Math.min(W-3,left+width+8)}" y="${y+15}" text-anchor="start" font-size="10" font-weight="700" fill="#34465d">${escapeHtml(options.formatter?options.formatter(val):compact(val))}</text>`;
+    });
+    svg+='</svg>'; target.innerHTML=svg;
+  }
+  function renderLine(id, rows) {
+    const target=$(id); if (!rows || !rows.length) return chartEmpty(id);
+    const months=[...new Set(rows.map(r=>r.month))].sort();
+    const hotels=[...new Set(rows.map(r=>r.hotel || 'Unknown'))].sort();
+    if (!months.length) return chartEmpty(id);
+    const W=800,H=335,L=58,R=22,T=30,B=58,PW=W-L-R,PH=H-T-B;
+    const vals=rows.map(r=>Number(r.bookings)||0), max=Math.max(1,...vals), tick=max/4;
+    let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly booking demand line chart">`;
+    for(let i=0;i<=4;i++){
+      const y=T+PH*i/4, v=max*(1-i/4);
+      svg+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e9eef4" stroke-width="1"/>`;
+      svg+=`<text x="${L-10}" y="${y+4}" text-anchor="end" font-size="10" fill="#7e8da0">${compact(v)}</text>`;
+    }
+    months.forEach((m,i)=>{
+      if(months.length>16 && i%2!==0 && i!==months.length-1) return;
+      const x=L+(months.length===1?PW/2:PW*i/(months.length-1));
+      svg+=`<text x="${x}" y="${H-28}" text-anchor="middle" font-size="9" fill="#75859a">${escapeHtml(m)}</text>`;
+    });
+    hotels.forEach((hotel,seriesIndex)=>{
+      const series=months.map(month=>{
+        const row=rows.find(r=>r.month===month && (r.hotel||'Unknown')===hotel);
+        return row ? Number(row.bookings)||0 : 0;
+      });
+      const points=series.map((v,i)=>{
+        const x=L+(months.length===1?PW/2:PW*i/(months.length-1));
+        const y=T+PH-(v/max)*PH; return [x,y,v];
+      });
+      const path=points.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+      svg+=`<path d="${path}" fill="none" stroke="${colorSet[seriesIndex%colorSet.length]}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>`;
+      points.forEach((p,i)=>{ if(months.length<18 || i%3===0 || i===points.length-1) svg+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${colorSet[seriesIndex%colorSet.length]}" stroke="#fff" stroke-width="1.5"><title>${escapeHtml(hotel)} · ${escapeHtml(months[i])}: ${number(p[2])} bookings</title></circle>`; });
+    });
+    let lx=L; const ly=H-7;
+    hotels.forEach((hotel,i)=>{ svg+=`<circle cx="${lx}" cy="${ly-3}" r="4" fill="${colorSet[i%colorSet.length]}"/><text x="${lx+9}" y="${ly}" font-size="10" fill="#586a80">${escapeHtml(hotel)}</text>`; lx+=Math.min(175, hotel.length*7+35); });
+    svg+='</svg>'; target.innerHTML=svg;
+  }
+  function arcPath(cx,cy,r,start,end) {
+    const x1=cx+r*Math.cos(start), y1=cy+r*Math.sin(start), x2=cx+r*Math.cos(end), y2=cy+r*Math.sin(end);
+    const large=end-start>Math.PI?1:0;
+    return `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
+  }
+  function renderDonut(id, rows) {
+    const target=$(id); if(!rows || !rows.length) return chartEmpty(id);
+    const data=rows.map(r=>({label:r.label,value:Number(r.bookings)||0})).filter(r=>r.value>0);
+    const total=data.reduce((s,r)=>s+r.value,0); if(!total) return chartEmpty(id);
+    const cx=180,cy=150,r=100; let angle=-Math.PI/2;
+    let svg=`<svg viewBox="0 0 620 310" role="img" aria-label="Reservation outcome donut chart">`;
+    data.forEach((item,i)=>{ const next=angle+(item.value/total)*Math.PI*2; svg+=`<path d="${arcPath(cx,cy,r,angle,next)}" fill="${colorSet[i%colorSet.length]}" stroke="#fff" stroke-width="2"><title>${escapeHtml(item.label)}: ${number(item.value)} (${pct(item.value/total*100)})</title></path>`; angle=next; });
+    svg+=`<circle cx="${cx}" cy="${cy}" r="62" fill="#fff"/><text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="24" font-weight="750" fill="#17263b">${compact(total)}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="10" fill="#8290a1">records</text>`;
+    data.forEach((item,i)=>{ const y=67+i*31; svg+=`<rect x="350" y="${y-9}" width="9" height="9" rx="2" fill="${colorSet[i%colorSet.length]}"/><text x="368" y="${y}" font-size="11" fill="#53647a">${escapeHtml(item.label)}</text><text x="580" y="${y}" text-anchor="end" font-size="11" font-weight="700" fill="#263a52">${number(item.value)} <tspan fill="#8794a5" font-weight="500">(${pct(item.value/total*100)})</tspan></text>`; });
+    svg+='</svg>'; target.innerHTML=svg;
+  }
+  function renderTable(id, rows, columns, empty='No records available.') {
+    const target=$(id); if(!rows || !rows.length) { target.innerHTML=`<div class="chart-empty">${escapeHtml(empty)}</div>`; return; }
+    let html='<table><thead><tr>';
+    columns.forEach(c=>html+=`<th class="${c.align==='right'?'num':''}">${escapeHtml(c.label)}</th>`);
+    html+='</tr></thead><tbody>';
+    rows.forEach(row=>{
+      html+='<tr>';
+      columns.forEach(c=>{
+        let v=row[c.key]; if(c.format) v=c.format(v,row); else if(v===null||v===undefined) v='—';
+        html+=`<td class="${c.align==='right'?'num':''}">${escapeHtml(v)}</td>`;
+      });
+      html+='</tr>';
+    });
+    html+='</tbody></table>'; target.innerHTML=html;
+  }
+  function setKpis(d) {
+    const o=d.overview;
+    setText('kpi-bookings',number(o.booking_records));
+    setText('kpi-cancel',pct(o.cancellation_rate_pct));
+    setText('kpi-cancel-note',`${number(o.cancellations)} / ${number(o.cancellation_denominator)} known flags`);
+    setText('kpi-completed',number(o.completed_stays));
+    setText('kpi-lead',o.average_lead_time_days==null?'—':`${number(o.average_lead_time_days,1)} days`);
+    setText('kpi-nights',o.average_booked_nights==null?'—':`${number(o.average_booked_nights,1)} nights`);
+    setText('kpi-revenue',compact(o.revenue_proxy_source_units));
+    setText('kpi-revenue-note',`${number(o.revenue_proxy_eligible_stays)} eligible completed stays · source units`);
+  }
+  function renderInsights(rows) {
+    const target=$('insights');
+    if(!rows || !rows.length) { target.innerHTML='<div class="insight"><div class="insight-kicker">No insights</div><p>There are not enough records in the current selection to generate a descriptive observation.</p></div>'; return; }
+    target.innerHTML=rows.map(r=>`<article class="insight"><div class="insight-kicker">${escapeHtml(r.title)}</div><p>${escapeHtml(r.body)}</p></article>`).join('');
+  }
+  function renderQuality(d) {
+    const issueRows=Number(d.overview.rows_with_quality_issues)||0;
+    setText('quality-total',number(d.quality_total_rows));
+    setText('quality-rows',number(issueRows));
+    setText('quality-categories',number((d.quality||[]).filter(r=>Number(r.issue_rows)>0).length));
+    renderTable('quality-table',d.quality,[
+      {key:'label',label:'Quality check'},
+      {key:'issue_rows',label:'Flagged rows',align:'right',format:v=>number(v)},
+      {key:'issue_rate_pct',label:'Share of selection',align:'right',format:v=>pct(v)},
+    ]);
+    renderBar('quality-chart',d.quality.filter(r=>Number(r.issue_rows)>0),'issue_rows',{labelKey:'label',maxItems:10,color:'#c85a63'});
+  }
+  function renderDashboard(d) {
+    currentData=d; setKpis(d); renderInsights(d.insights);
+    const range=d.data_range.first_arrival && d.data_range.last_arrival ? `${d.data_range.first_arrival} to ${d.data_range.last_arrival}` : 'Date coverage unavailable';
+    setText('hero-range',range);
+    const selected=Number(d.overview.booking_records)||0;
+    setText('record-context',`${number(selected)} booking records in the current selection · historical descriptive data`);
+    setText('updated-at',`Refreshed ${new Date(d.generated_at_utc).toLocaleTimeString('en-GB')} · filters update all views`);
+
+    renderLine('overview-monthly',d.monthly); renderDonut('overview-outcomes',d.outcomes);
+    renderTable('overview-hotels',d.hotels,[
+      {key:'label',label:'Hotel'},
+      {key:'bookings',label:'Bookings',align:'right',format:v=>number(v)},
+      {key:'cancellation_rate_pct',label:'Cancellation rate',align:'right',format:v=>pct(v)},
+      {key:'completed_stays',label:'Completed stays',align:'right',format:v=>number(v)},
+      {key:'average_lead_time_days',label:'Avg. lead time',align:'right',format:v=>v==null?'—':`${number(v,1)} d`},
+      {key:'average_booked_nights',label:'Avg. nights',align:'right',format:v=>v==null?'—':number(v,1)},
+    ]);
+    renderLine('demand-monthly',d.monthly);
+    renderBar('demand-weekdays',d.weekdays,'bookings',{maxItems:7});
+    renderBar('demand-stays',d.stays,'bookings',{maxItems:8});
+    renderBar('segment-volume',d.segments,'bookings',{maxItems:12});
+    renderBar('channel-volume',d.channels,'bookings',{maxItems:12});
+    renderBar('country-volume',d.countries,'bookings',{maxItems:12});
+    renderTable('segment-table',d.segments,[
+      {key:'label',label:'Segment'},
+      {key:'bookings',label:'Bookings',align:'right',format:v=>number(v)},
+      {key:'cancellation_rate_pct',label:'Cancel rate',align:'right',format:v=>pct(v)},
+      {key:'completed_stays',label:'Completed',align:'right',format:v=>number(v)},
+      {key:'average_lead_time_days',label:'Avg. lead (d)',align:'right',format:v=>v==null?'—':number(v,1)},
+    ]);
+    renderBar('cancel-lead',d.lead_times,'cancellation_rate_pct',{rate:true,formatter:v=>`${v.toFixed(1)}%`,maxItems:10,color:'#c85a63'});
+    renderBar('cancel-segment',d.segments.filter(r=>r.cancellation_rate_pct!==null),'cancellation_rate_pct',{rate:true,formatter:v=>`${v.toFixed(1)}%`,maxItems:12,color:'#c85a63'});
+    renderBar('cancel-deposit',d.deposits.filter(r=>r.cancellation_rate_pct!==null),'cancellation_rate_pct',{rate:true,formatter:v=>`${v.toFixed(1)}%`,maxItems:10,color:'#c85a63'});
+    renderBar('cancel-channel',d.channels.filter(r=>r.cancellation_rate_pct!==null),'cancellation_rate_pct',{rate:true,formatter:v=>`${v.toFixed(1)}%`,maxItems:12,color:'#c85a63'});
+    renderQuality(d);
+  }
+  async function loadMetadata() {
+    const response=await fetch('/api/metadata'); const data=await response.json();
+    if(!response.ok) throw new Error(data.error||`Metadata request failed (${response.status})`);
+    const fill=(id,values)=>{ const select=$(id); select.innerHTML=''; values.forEach(v=>{const option=document.createElement('option');option.value=v;option.textContent=v;select.appendChild(option);}); };
+    fill('filter-hotel',data.options.hotel); fill('filter-year',data.options.year); fill('filter-segment',data.options.segment);
+    setText('record-context',`${number(data.database_rows)} booking records loaded from local SQLite`);
+    const first=data.data_range.first_arrival,last=data.data_range.last_arrival;
+    setText('hero-range',first&&last?`${first} to ${last}`:'Date coverage unavailable');
+  }
+  async function loadDashboard() {
+    hideError(); $('app').classList.add('loading');
+    const params=new URLSearchParams({hotel:$('filter-hotel').value,year:$('filter-year').value,segment:$('filter-segment').value});
+    try {
+      const response=await fetch(`/api/dashboard?${params.toString()}`); const data=await response.json();
+      if(!response.ok) throw new Error(data.error||`Dashboard request failed (${response.status})`);
+      renderDashboard(data);
+    } catch(error) { showError(`The dashboard could not load its data.\n\n${error.message}`); }
+    finally { $('app').classList.remove('loading'); }
+  }
+  document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===button));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id===`panel-${button.dataset.tab}`));
+  }));
+  ['filter-hotel','filter-year','filter-segment'].forEach(id=>$(id).addEventListener('change',loadDashboard));
+  $('reset-filters').addEventListener('click',()=>{
+    ['filter-hotel','filter-year','filter-segment'].forEach(id=>$(id).value='All'); loadDashboard();
+  });
+  (async()=>{try{await loadMetadata();await loadDashboard();}catch(error){showError(`Could not connect to the local dashboard server.\n\n${error.message}\n\nStart the app using RUN_HOTEL_DASHBOARD.bat from the portfolio root.`);}})();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: hotel-booking-intelligence
+    runtime: python
+    plan: free
+    buildCommand: python -m pip install --upgrade pip && python -m pip install -e . && python -m hotel_demand.pipeline --no-charts --no-tableau --verbose
+    startCommand: python render_start.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"

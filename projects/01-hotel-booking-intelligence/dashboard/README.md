@@ -1,14 +1,20 @@
 # Hotel Booking & Revenue Intelligence Dashboard
 
-A locally hosted, interactive dashboard built for the portfolio's Hotel Booking Demand analysis. It reads the existing `outputs/hotel_bookings.sqlite` database and its `fact_bookings` table directly.
+An interactive dashboard for the portfolio's Hotel Booking Demand analysis.
 
-## Run
+**Live public dashboard:** https://hotel-booking-intelligence.onrender.com
 
-From the portfolio repository root, double-click `RUN_HOTEL_DASHBOARD.bat`.
+The public demo is hosted on Render. It uses the historical, publicly available Hotel Booking Demand dataset and a read-only SQLite database created by the deployment. It does not connect to a private hotel system or to your Windows computer.
 
-The app opens `http://127.0.0.1:8765/` in your browser. Keep the terminal window open while using it. Press **Ctrl+C** in that terminal to stop the server.
+## Run locally
 
-No new Python package is required. The dashboard uses Python's standard library, HTML, CSS, JavaScript and SVG. It does not call an external chart service or upload the database. The SQLite database is opened in read-only mode; the HTTP server binds only to `127.0.0.1`.
+From the repository root in PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe .\projects\01-hotel-booking-intelligence\dashboard\server.py
+```
+
+Open `http://127.0.0.1:8765/` and keep the terminal window open while using it. Press **Ctrl+C** to stop the server. The local server binds to localhost by default and opens the SQLite database read-only.
 
 To choose another local port:
 
@@ -39,15 +45,21 @@ Hotel, arrival year and market segment filters apply across all sections. Views 
 - **Completed stays:** terminal reservation status equals `Check-Out`.
 - **No-shows:** terminal reservation status equals `No-Show`; these remain distinct from cancellations.
 - **Average booked nights:** average of derived `total_nights`; cancelled reservations remain part of the booked-duration measure.
-- **Room-revenue proxy:** sum of `ADR × total_nights` for eligible completed stays. It is not audited revenue, profit or RevPAR. The dataset metadata used in this project does not establish a safe currency label, so the dashboard preserves source units.
+- **Room-revenue proxy:** sum of `ADR × total_nights` for eligible completed stays. It is not audited revenue, profit or RevPAR. The dashboard preserves source units rather than assigning an unsupported currency.
 - **Occupancy is not shown:** the dataset does not provide daily available-room inventory.
 - **Causal claims are not made:** segment, channel and deposit-policy differences are descriptive associations.
-- **Historical scope:** this is a historical dataset covering hotel booking arrivals from 2015–2017, not a current operational report.
+- **Historical scope:** arrivals span 1 July 2015 to 31 August 2017. This is not a current operational report.
+
+## Deployment and data handling
+
+- The Render service hosts the web app and its deployed SQLite database.
+- The database is opened read-only by the dashboard application.
+- The public service is accessible to anyone with the URL; do not use private customer, employer or other sensitive data.
+- Render's free service may spin down after inactivity, so the first visit after a quiet period can take longer. Its local filesystem is ephemeral; the deployment entrypoint can rebuild the database from the public source dataset if it is missing.
 
 ## Architecture
 
-- `server.py` — dependency-free Python HTTP server, read-only SQLite access, parameterised filters and aggregate API.
+- `server.py` — dependency-free Python HTTP server, read-only SQLite access, parameterised filters and aggregate API. Local runs bind to `127.0.0.1`; hosted deployment explicitly enables public binding.
 - `index.html` — responsive UI, charts and interactions; no external JavaScript libraries.
 - `test_dashboard.py` — standard-library unit tests using an in-memory SQLite fixture.
-
-The server is intended for local portfolio demonstration. It is not a production deployment or multi-user application.
+- `render.yaml` and `render_start.py` — Render service configuration and hosted entrypoint.

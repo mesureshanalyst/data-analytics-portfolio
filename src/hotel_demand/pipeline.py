@@ -1,124 +1,231 @@
-"""Reproducible hotel booking analytics pipeline."""
+
+"""End-to-end Hotel Booking & Revenue Intelligence pipeline.
+
+Run from the repository root:
+    python -m hotel_demand.pipeline --verbose
+
+The pipeline acquires the public dataset when needed, validates its schema,
+preserves row-level quality flags, derives analytical measures, loads SQLite,
+executes the SQL question catalogue, performs statistical comparisons, creates
+charts and Tableau-ready CSV extracts, and writes a Markdown executive report.
+"""
 from __future__ import annotations
+
 import argparse
+import json
 import logging
-import sqlite3
+import platform
+import sys
+from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import numpy as np
+
 import pandas as pd
 
+from .cleaning import clean_bookings
+from .config import ProjectPaths
+from .data_source import download_dataset, sha256_file, write_provenance
+from .metrics import (
+    channel_performance,
+    country_performance,
+    customer_type_performance,
+    deposit_policy_performance,
+    executive_kpis,
+    lead_time_performance,
+    market_segment_performance,
+    monthly_performance,
+    quality_summary,
+    repeat_guest_performance,
+    room_type_change_performance,
+    stay_length_performance,
+)
+from .report import write_executive_report
+from .schema import assert_valid_schema, build_schema_profile, schema_issues_frame
+from .sql_runner import execute_query_catalog, load_bookings_database
+from .statistics import cancellation_rate_intervals, statistical_test_report
+from .tableau import export_tableau_sources
+from .visualizations import build_all_charts
+
 LOGGER = logging.getLogger(__name__)
-DATA_URL = "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-02-11/hotels.csv"
-REQUIRED = {"hotel", "is_canceled", "lead_time", "arrival_date_year", "arrival_date_month", "arrival_date_day_of_month", "stays_in_weekend_nights", "stays_in_week_nights", "adr", "reservation_status"}
-MONTHS = {name.lower(): i for i, name in enumerate(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], 1)}
 
 
-def download_dataset(destination: Path, url: str = DATA_URL) -> Path:
-    """Download the public CSV atomically; do not commit the raw data."""
-    destination = Path(destination)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    request = Request(url, headers={"User-Agent": "Suresh-Data-Analytics-Portfolio/1.0"})
-    temporary = destination.with_suffix(destination.suffix + ".part")
-    try:
-        with urlopen(request, timeout=90) as response, temporary.open("wb") as target:
-            target.write(response.read())
-        if temporary.stat().st_size < 1_000:
-            raise ValueError("Downloaded dataset is unexpectedly small.")
-        temporary.replace(destination)
-    finally:
-        temporary.unlink(missing_ok=True)
-    return destination
+def _save_csv(frame: pd.DataFrame, path: Path) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    frame.to_csv(path, index=False, encoding="utf-8-sig")
+    return path
 
 
-def prepare_bookings(raw: pd.DataFrame) -> pd.DataFrame:
-    """Validate source fields and derive clean, explicitly defined measures."""
-    missing = REQUIRED.difference(raw.columns)
-    if missing:
-        raise ValueError(f"Dataset is missing required columns: {sorted(missing)}")
-    data = raw.copy()
-    for col in ["is_canceled", "lead_time", "arrival_date_year", "arrival_date_day_of_month", "stays_in_weekend_nights", "stays_in_week_nights", "adr"]:
-        data[col] = pd.to_numeric(data[col], errors="coerce")
-    month_no = data["arrival_date_month"].astype("string").str.strip().str.lower().map(MONTHS)
-    parts = pd.DataFrame({"year": data["arrival_date_year"], "month": month_no, "day": data["arrival_date_day_of_month"]}, index=data.index)
-    data["arrival_date"] = pd.to_datetime(parts, errors="coerce")
-    data["arrival_month"] = data["arrival_date"].dt.to_period("M").astype("string")
-    data["is_canceled"] = data["is_canceled"].fillna(0).clip(0, 1).astype("int64")
-    for col in ["stays_in_weekend_nights", "stays_in_week_nights"]:
-        data[col] = data[col].fillna(0).clip(lower=0)
-    data["total_nights"] = data["stays_in_weekend_nights"] + data["stays_in_week_nights"]
-    data["hotel"] = data["hotel"].fillna("Unknown").astype("string")
-    data["market_segment"] = data["market_segment"].fillna("Unknown").astype("string") if "market_segment" in data else "Unknown"
-    data["reservation_status"] = data["reservation_status"].fillna("Unknown").astype("string")
-    data["is_completed"] = data["reservation_status"].eq("Check-Out").astype("int64")
-    eligible = data["is_completed"].eq(1) & data["adr"].notna() & data["adr"].ge(0) & data["total_nights"].gt(0)
-    data["estimated_room_revenue"] = np.where(eligible, data["adr"] * data["total_nights"], 0.0)
-    invalid_dates = int(data["arrival_date"].isna().sum())
-    if invalid_dates:
-        LOGGER.warning("Excluding %s rows with invalid arrival dates", invalid_dates)
-        data = data.loc[data["arrival_date"].notna()].copy()
-    if data.empty:
-        raise ValueError("No valid booking records remain after date validation.")
-    return data
+def _metadata(raw_path: Path, row_count: int, output_files: list[Path]) -> dict:
+    """Capture run settings and exact source fingerprint for reproducibility."""
+    return {
+        "pipeline_name": "hotel-booking-revenue-intelligence",
+        "pipeline_version": "2.0.0",
+        "executed_at_utc": datetime.now(timezone.utc).isoformat(),
+        "python_version": sys.version,
+        "platform": platform.platform(),
+        "pandas_version": pd.__version__,
+        "source_file": raw_path.name,
+        "source_file_size_bytes": raw_path.stat().st_size,
+        "source_sha256": sha256_file(raw_path),
+        "rows_processed": row_count,
+        "output_files": [str(path) for path in output_files],
+    }
 
 
-def execute_sql(connection: sqlite3.Connection, sql_path: Path) -> pd.DataFrame:
-    """Execute a single SELECT query and return the result as a DataFrame."""
-    sql = sql_path.read_text(encoding="utf-8")
-    return pd.read_sql_query(sql, connection)
+def run_pipeline(
+    input_path: Path | None = None,
+    output_dir: Path | None = None,
+    repository_root: Path | None = None,
+    generate_charts: bool = True,
+    generate_tableau: bool = True,
+) -> dict[str, object]:
+    """Run the full pipeline and return in-memory results for notebook use."""
+    paths = ProjectPaths.from_repository(repository_root)
+    paths.create_runtime_directories()
+    raw_path = Path(input_path) if input_path else paths.raw_data / "hotels.csv"
+    output_root = Path(output_dir) if output_dir else paths.output_root
+    output_root.mkdir(parents=True, exist_ok=True)
+    chart_root = output_root / "charts"
+    tableau_root = output_root / "tableau"
+    report_root = output_root / "reports"
 
+    if not raw_path.exists():
+        LOGGER.info("Source CSV absent locally; starting download.")
+        download_dataset(raw_path)
+    else:
+        LOGGER.info("Using local source file: %s", raw_path)
 
-def create_charts(results: dict[str, pd.DataFrame], output_dir: Path) -> None:
-    output_dir.mkdir(parents=True, exist_ok=True)
-    monthly = results.get("02_monthly_performance")
-    if monthly is not None and not monthly.empty:
-        monthly = monthly.copy()
-        monthly["arrival_month"] = pd.to_datetime(monthly["arrival_month"], errors="coerce")
-        monthly = monthly.dropna(subset=["arrival_month"]).groupby("arrival_month", as_index=False)["estimated_room_revenue_proxy"].sum()
-        fig, ax = plt.subplots(figsize=(11, 5))
-        ax.plot(monthly["arrival_month"], monthly["estimated_room_revenue_proxy"], marker="o")
-        ax.set(title="Completed-stay estimated room-revenue proxy", xlabel="Arrival month", ylabel="Source ADR units")
-        ax.grid(alpha=.25); fig.tight_layout(); fig.savefig(output_dir / "monthly_revenue_proxy.png", dpi=160); plt.close(fig)
-    segments = results.get("03_segment_performance")
-    if segments is not None and not segments.empty:
-        chart = segments.groupby("market_segment", as_index=False)["bookings"].sum().sort_values("bookings")
-        fig, ax = plt.subplots(figsize=(10, 5)); ax.barh(chart["market_segment"], chart["bookings"])
-        ax.set(title="Bookings by market segment", xlabel="Bookings", ylabel="Market segment")
-        ax.grid(axis="x", alpha=.25); fig.tight_layout(); fig.savefig(output_dir / "bookings_by_market_segment.png", dpi=160); plt.close(fig)
+    raw = pd.read_csv(raw_path, low_memory=False)
+    assert_valid_schema(raw)
+    schema_profile = build_schema_profile(raw)
+    schema_issues = schema_issues_frame(raw)
+    cleaned = clean_bookings(raw)
+    bookings = cleaned.bookings
 
+    _save_csv(schema_profile, output_root / "schema_profile.csv")
+    _save_csv(schema_issues, output_root / "schema_issues.csv")
+    _save_csv(cleaned.row_quality, output_root / "row_quality_flags.csv")
+    _save_csv(cleaned.transformation_log, output_root / "transformation_log.csv")
+    quality = quality_summary(cleaned.row_quality)
+    _save_csv(quality, output_root / "data_quality_summary.csv")
 
-def run_pipeline(input_path: Path | None = None, output_dir: Path | None = None) -> dict[str, pd.DataFrame]:
-    root = Path(__file__).resolve().parents[2]
-    raw_path = Path(input_path) if input_path else root / "data" / "raw" / "hotels.csv"
-    out = Path(output_dir) if output_dir else root / "projects" / "01-hotel-booking-intelligence" / "outputs"
-    sql_dir = root / "projects" / "01-hotel-booking-intelligence" / "sql"
-    if not raw_path.exists(): download_dataset(raw_path)
-    prepared = prepare_bookings(pd.read_csv(raw_path, low_memory=False))
-    out.mkdir(parents=True, exist_ok=True)
-    db_path = out / "hotel_bookings.sqlite"
-    results = {}
-    with sqlite3.connect(db_path) as connection:
-        prepared.to_sql("bookings", connection, if_exists="replace", index=False)
-        for sql_file in sorted(sql_dir.glob("*.sql")):
-            table = execute_sql(connection, sql_file)
-            results[sql_file.stem] = table
-            table.to_csv(out / f"{sql_file.stem}.csv", index=False)
-    prepared.to_csv(out / "cleaned_bookings.csv", index=False)
-    create_charts(results, out)
-    LOGGER.info("Completed hotel pipeline with %s valid rows; outputs: %s", len(prepared), out)
-    return results
+    database_path = output_root / "hotel_bookings.sqlite"
+    load_bookings_database(bookings, database_path)
+    sql_results = execute_query_catalog(
+        database_path, paths.sql_root, output_root / "sql_results"
+    )
+
+    kpis = executive_kpis(bookings)
+    monthly = monthly_performance(bookings)
+    segments = market_segment_performance(bookings)
+    channels = channel_performance(bookings)
+    countries = country_performance(bookings)
+    lead_times = lead_time_performance(bookings)
+    stays = stay_length_performance(bookings)
+    deposits = deposit_policy_performance(bookings)
+    customer_types = customer_type_performance(bookings)
+    repeat_guests = repeat_guest_performance(bookings)
+    room_changes = room_type_change_performance(bookings)
+    intervals = cancellation_rate_intervals(bookings)
+    tests = statistical_test_report(bookings)
+
+    summaries = {
+        "executive_kpis": kpis,
+        "monthly_performance": monthly,
+        "market_segment_performance": segments,
+        "channel_performance": channels,
+        "country_performance": countries,
+        "lead_time_performance": lead_times,
+        "stay_length_performance": stays,
+        "deposit_policy_performance": deposits,
+        "customer_type_performance": customer_types,
+        "repeat_guest_performance": repeat_guests,
+        "room_type_change_performance": room_changes,
+        "cancellation_rate_confidence_intervals": intervals,
+        "statistical_tests": tests,
+        "data_quality_summary": quality,
+    }
+    summary_paths = [
+        _save_csv(frame, output_root / f"{name}.csv")
+        for name, frame in summaries.items()
+    ]
+
+    charts = []
+    if generate_charts:
+        charts = build_all_charts(
+            bookings, monthly, segments, countries, stays, intervals, chart_root
+        )
+    tableau_files = []
+    if generate_tableau:
+        tableau_files = export_tableau_sources(
+            bookings, {**summaries, **sql_results}, tableau_root
+        )
+
+    provenance_path = write_provenance(raw_path, output_root / "data_provenance.json")
+    report_path = write_executive_report(
+        kpis=kpis,
+        monthly=monthly,
+        channels=channels,
+        countries=countries,
+        statistical_tests=tests,
+        quality=quality,
+        total_rows=len(bookings),
+        source_sha256=sha256_file(raw_path),
+        destination=report_root / "executive_report.md",
+    )
+    output_files = [
+        database_path, provenance_path, report_path,
+        *summary_paths, *charts, *tableau_files,
+    ]
+    metadata_path = output_root / "run_metadata.json"
+    metadata_path.write_text(
+        json.dumps(_metadata(raw_path, len(bookings), output_files), indent=2),
+        encoding="utf-8",
+    )
+
+    LOGGER.info("Pipeline completed successfully.")
+    LOGGER.info("Rows processed: %s", f"{len(bookings):,}")
+    LOGGER.info("SQL queries executed: %s", len(sql_results))
+    LOGGER.info("Charts generated: %s", len(charts))
+    LOGGER.info("Tableau extracts generated: %s", len(tableau_files))
+    LOGGER.info("Output directory: %s", output_root.resolve())
+    return {
+        "bookings": bookings,
+        "kpis": kpis,
+        "monthly": monthly,
+        "market_segments": segments,
+        "channels": channels,
+        "countries": countries,
+        "quality": quality,
+        "statistical_tests": tests,
+        "sql_results": sql_results,
+        "charts": charts,
+        "tableau_files": tableau_files,
+        "report_path": report_path,
+        "metadata_path": metadata_path,
+    }
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, help="Use a local hotels.csv instead of downloading.")
-    parser.add_argument("--output", type=Path, help="Override output directory.")
-    parser.add_argument("--verbose", action="store_true")
+    parser = argparse.ArgumentParser(description="Run Hotel Booking & Revenue Intelligence.")
+    parser.add_argument("--input", type=Path, help="Local hotels.csv; download is used if omitted.")
+    parser.add_argument("--output", type=Path, help="Override the local output directory.")
+    parser.add_argument("--repository-root", type=Path, help="Override the repository root.")
+    parser.add_argument("--no-charts", action="store_true", help="Skip PNG chart generation.")
+    parser.add_argument("--no-tableau", action="store_true", help="Skip Tableau CSV exports.")
+    parser.add_argument("--verbose", action="store_true", help="Enable pipeline information logs.")
     args = parser.parse_args()
-    logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s: %(message)s")
-    run_pipeline(args.input, args.output)
+    logging.basicConfig(
+        level=logging.INFO if args.verbose else logging.WARNING,
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    )
+    run_pipeline(
+        input_path=args.input,
+        output_dir=args.output,
+        repository_root=args.repository_root,
+        generate_charts=not args.no_charts,
+        generate_tableau=not args.no_tableau,
+    )
 
-if __name__ == "__main__": main()
+
+if __name__ == "__main__":
+    main()

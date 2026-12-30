@@ -9,6 +9,7 @@ venv/
 data/raw/*
 data/processed/*
 outputs/*
+**/outputs/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !outputs/.gitkeep
@@ -19,14 +20,8 @@ outputs/*
 .idea/
 .DS_Store
 Thumbs.db
-# Local environments and generated files
-.venv/
-**/.venv/
-**/__pycache__/
-**/.pytest_cache/
-**/outputs/
-**/data/raw/
-**/data/processed/
+
+# Generated analytical extracts and local databases
+*.parquet
 *.duckdb
 *.sqlite
-*.db

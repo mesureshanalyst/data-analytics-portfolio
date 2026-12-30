@@ -1,9 +1,11 @@
 
 # 01 | Hotel Booking & Revenue Intelligence
 
-> **Project status:** Version 2 flagship implementation. The pipeline, SQL catalogue, tests, chart generators and Tableau exports are implemented. The final workbook build and Windows full-source revalidation remain explicit completion tasks; do not describe the Tableau workbook as completed until its `.twb`/`.twbx` file exists.
+> **Project status:** The full pipeline was run locally against 119,390 booking records and the automated test suite passed (42 tests). The interactive dashboard is deployed publicly on Render. The Tableau workbook is a separate outstanding deliverable and is not claimed as complete.
 
 ## 1. Executive brief
+
+**Live interactive dashboard:** [Open Hotel Booking &amp; Revenue Intelligence](https://hotel-booking-intelligence.onrender.com)
 
 This project analyses the historical Hotel Booking Demand dataset, which contains reservation records for a resort hotel and a city hotel in Portugal. The goal is to demonstrate an end-to-end analyst workflow: acquire a source responsibly, inspect its structure, preserve data-quality evidence, define business measures, query an analytical database, quantify uncertainty, create decision-oriented charts, and prepare Tableau-friendly extracts.
 

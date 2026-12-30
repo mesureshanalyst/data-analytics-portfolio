@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c2e">
-  <meta name="description" content="Interactive, locally hosted hotel booking analytics dashboard.">
+  <meta name="description" content="Interactive hotel booking analytics dashboard using historical public booking-demand data.">
   <title>Hotel Booking &amp; Revenue Intelligence</title>
   <style>
     :root {
@@ -136,7 +136,7 @@
       <button id="reset-filters" class="reset-btn" type="button">Reset filters</button>
     </section>
     <div class="status-line">
-      <span class="live"><span class="live-dot"></span><span id="record-context">Connecting to the local SQLite dataset…</span></span>
+      <span class="live"><span class="live-dot"></span><span id="record-context">Connecting to the hotel booking dataset…</span></span>
       <span id="updated-at">Dashboard values refresh when filters change</span>
     </div>
 
@@ -389,7 +389,7 @@
     if(!response.ok) throw new Error(data.error||`Metadata request failed (${response.status})`);
     const fill=(id,values)=>{ const select=$(id); select.innerHTML=''; values.forEach(v=>{const option=document.createElement('option');option.value=v;option.textContent=v;select.appendChild(option);}); };
     fill('filter-hotel',data.options.hotel); fill('filter-year',data.options.year); fill('filter-segment',data.options.segment);
-    setText('record-context',`${number(data.database_rows)} booking records loaded from local SQLite`);
+    setText('record-context',`${number(data.database_rows)} booking records available in the dashboard dataset`);
     const first=data.data_range.first_arrival,last=data.data_range.last_arrival;
     setText('hero-range',first&&last?`${first} to ${last}`:'Date coverage unavailable');
   }
@@ -411,7 +411,7 @@
   $('reset-filters').addEventListener('click',()=>{
     ['filter-hotel','filter-year','filter-segment'].forEach(id=>$(id).value='All'); loadDashboard();
   });
-  (async()=>{try{await loadMetadata();await loadDashboard();}catch(error){showError(`Could not connect to the local dashboard server.\n\n${error.message}\n\nStart the app using RUN_HOTEL_DASHBOARD.bat from the portfolio root.`);}})();
+  (async()=>{try{await loadMetadata();await loadDashboard();}catch(error){showError(`Could not connect to the dashboard service.\n\n${error.message}\n\nRefresh the page. If the problem persists, the hosted service may be starting after inactivity.`);}})();
 })();
 </script>
 </body>

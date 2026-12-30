@@ -12,6 +12,7 @@ This repository is being built as a set of reproducible, business-oriented case 
 
 ### 01 — [Hotel Booking & Revenue Intelligence](projects/01-hotel-booking-intelligence/README.md)
 
+**Live interactive dashboard:** [Open the dashboard](https://hotel-booking-intelligence.onrender.com)  
 An end-to-end analysis of the public Hotel Booking Demand dataset (119,390 booking observations from a resort and city hotel). The project is designed to demonstrate:
 
 - Source acquisition, file fingerprinting, schema validation and profiling.
@@ -25,7 +26,7 @@ An end-to-end analysis of the public Hotel Booking Demand dataset (119,390 booki
 
 The project has documented boundaries: ADR × nights is labelled a revenue proxy, not audited revenue; the data does not provide room inventory and cannot support an occupancy or RevPAR claim; historical observations do not describe current hotel operations.
 
-**Status:** implementation and validation package prepared; full local execution and Tableau workbook review are required before marking every deliverable complete.
+**Status:** the 119,390-record pipeline has been run locally and the automated test suite passed (42 tests). The interactive dashboard is deployed publicly on Render. The Tableau workbook remains a separate deliverable and is not claimed as complete.
 
 ## Additional project tracks
 

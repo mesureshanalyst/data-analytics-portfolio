@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hotel Booking & Revenue Intelligence — an end-to-end Python and SQL analysis by Suresh Gautam.">
+  <meta name="theme-color" content="#102a35">
+  <title>Hotel Booking &amp; Revenue Intelligence | Suresh Gautam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">SG</span><span><strong>SURESH GAUTAM</strong><small>DATA ANALYTICS PORTFOLIO</small></span></a>
+      <nav aria-label="Main navigation"><a href="index.html#work">Projects</a><a href="index.html#approach">Approach</a><a href="index.html#background">Background</a><a class="nav-contact" href="index.html#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="index.html">← Back to portfolio</a>
+        <p class="eyebrow">FLAGSHIP PROJECT / CASE STUDY 01</p>
+        <h1>Hotel Booking<br><em>&amp; Revenue Intelligence</em></h1>
+        <p class="case-lede">A reproducible analysis of booking demand, cancellation patterns and channel mix across two hotel types in Portugal.</p>
+        <div class="case-meta"><span>PYTHON &amp; PANDAS</span><span>SQLITE &amp; SQL</span><span>STATISTICAL ANALYSIS</span><span>INTERACTIVE DASHBOARD</span></div>
+        <div class="case-hero-stats"><div><strong>119,390</strong><span>booking records</span></div><div><strong>20</strong><span>SQL queries</span></div><div><strong>42</strong><span>automated tests passed</span></div></div>
+      </div>
+    </section>
+
+    <section class="section container case-layout">
+      <article class="case-content">
+        <p class="eyebrow">THE BUSINESS QUESTION</p>
+        <h2>Where does booking risk show up?</h2>
+        <p>The project examines how reservation demand, cancellation outcomes and booking channels vary across City Hotel and Resort Hotel. It follows an analyst workflow from source inspection to a tested analytical pipeline and an interactive reporting layer.</p>
+
+        <p class="eyebrow section-eyebrow">DATA &amp; PREPARATION</p>
+        <h2>Start with trustworthy inputs.</h2>
+        <p>The source is the public Hotel Booking Demand dataset, containing 119,390 historical booking observations. The project validates the input structure, profiles fields, flags quality issues and preserves source rows for traceability. The analysis uses explicit definitions and denominators for its key measures.</p>
+        <div class="callout"><strong>Source</strong><span>Antonio, N., de Almeida, A. &amp; Nunes, L. (2019), “Hotel booking demand datasets”, <em>Data in Brief</em>, 22, 41–49. <a href="https://doi.org/10.1016/j.dib.2018.11.126" target="_blank" rel="noopener noreferrer">Read the research paper ↗</a></span></div>
+
+        <p class="eyebrow section-eyebrow">KEY FINDINGS</p>
+        <h2>What the historical data shows.</h2>
+        <div class="finding-grid">
+          <article class="finding"><strong>37.0%</strong><span>Overall cancellation rate</span><small>44,224 cancellations out of 119,390 bookings.</small></article>
+          <article class="finding"><strong>104 days</strong><span>Average booking lead time</span><small>Average time between booking and arrival.</small></article>
+          <article class="finding"><strong>67.7%</strong><span>Cancellation rate for 366+ day lead time</span><small>2,130 cancellations among 3,148 bookings in this bucket.</small></article>
+        </div>
+        <div class="chart-panel">
+          <div class="chart-heading"><div><p class="panel-label">CANCELLATION RATE BY HOTEL</p><h3>City Hotel recorded the higher rate.</h3></div><span class="chart-note">Share of bookings</span></div>
+          <div class="horizontal-chart">
+            <div class="horizontal-row"><span>City Hotel</span><div class="horizontal-track"><i style="width:41.7%"></i></div><b>41.7%</b></div>
+            <div class="horizontal-row"><span>Resort Hotel</span><div class="horizontal-track"><i style="width:27.8%"></i></div><b>27.8%</b></div>
+          </div>
+          <p class="chart-footnote">These are descriptive rates from the historical dataset, not forecasts or causal effects.</p>
+        </div>
+
+        <p class="eyebrow section-eyebrow">TECHNICAL IMPLEMENTATION</p>
+        <h2>Reproducible, testable analysis.</h2>
+        <div class="implementation-list">
+          <div><b>01</b><p><strong>Python and pandas</strong><br>Data loading, schema checks, profiling, cleaning and metric preparation.</p></div>
+          <div><b>02</b><p><strong>SQLite and SQL</strong><br>Analytical fact table, indexes and a catalogue of 20 named business queries.</p></div>
+          <div><b>03</b><p><strong>Validation</strong><br>Automated tests across cleaning, metrics, statistics, SQL execution and pipeline outputs; 42 tests passed.</p></div>
+          <div><b>04</b><p><strong>Reporting</strong><br>A deployed interactive dashboard for exploring demand, booking mix and cancellation outcomes.</p></div>
+        </div>
+
+        <p class="eyebrow section-eyebrow">LIMITATIONS &amp; INTERPRETATION</p>
+        <h2>Keep the conclusions honest.</h2>
+        <p>The observations are historical and do not describe current hotel operations. The dataset does not provide room inventory or operating costs, so it cannot support occupancy, RevPAR or profit claims. ADR multiplied by booked nights is treated only as a revenue proxy, not audited revenue. The analysis is descriptive and does not establish causation.</p>
+
+        <div class="case-actions">
+          <a class="button button-primary" href="https://hotel-booking-intelligence.onrender.com" target="_blank" rel="noopener noreferrer">Open live dashboard <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="https://github.com/mesureshanalyst/data-analytics-portfolio/tree/main/projects/01-hotel-booking-intelligence" target="_blank" rel="noopener noreferrer">View source code <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <aside class="case-sidebar">
+        <div class="sidebar-card"><p class="panel-label">PROJECT AT A GLANCE</p><dl><div><dt>Domain</dt><dd>Hospitality</dd></div><div><dt>Dataset</dt><dd>119,390 records</dd></div><div><dt>Tools</dt><dd>Python, pandas, SQLite, SQL</dd></div><div><dt>Testing</dt><dd>42 tests passed</dd></div><div><dt>Reporting</dt><dd>Live Render dashboard</dd></div></dl></div>
+        <div class="sidebar-card sidebar-dark"><p class="panel-label">EXPLORE THE WORK</p><h3>See the project in action.</h3><p>Open the interactive dashboard or inspect the reproducible analysis in the repository.</p><a href="https://hotel-booking-intelligence.onrender.com" target="_blank" rel="noopener noreferrer">Live dashboard ↗</a><a href="https://github.com/mesureshanalyst/data-analytics-portfolio" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></div>
+      </aside>
+    </section>
+    <section class="next-project"><div class="container"><p class="eyebrow">NEXT</p><h2>Explore the full portfolio.</h2><a class="button button-primary" href="index.html">Back to home <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container"><span>© 2026 Suresh Gautam</span><span>Built around evidence, clarity and reproducibility.</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

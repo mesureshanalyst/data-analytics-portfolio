@@ -2,6 +2,7 @@
 
 **Focus:** Data Analyst · Reporting Analyst · Business Intelligence Analyst  
 **Location:** Funchal, Madeira, Portugal  
+**Portfolio website:** https://mesureshanalyst.github.io/data-analytics-portfolio/  
 **Core tools:** Python · SQL · Tableau · Statistics · Data Quality
 
 This repository is being built as a set of reproducible, business-oriented case studies. The work prioritises analytical correctness, maintainable code, transparent assumptions, and clear communication to business stakeholders.
@@ -13,6 +14,7 @@ This repository is being built as a set of reproducible, business-oriented case 
 ### 01 — [Hotel Booking & Revenue Intelligence](projects/01-hotel-booking-intelligence/README.md)
 
 **Live interactive dashboard:** [Open the dashboard](https://hotel-booking-intelligence.onrender.com)  
+**Portfolio case study:** [Read the online case study](https://mesureshanalyst.github.io/data-analytics-portfolio/hotel-booking-intelligence.html)  
 An end-to-end analysis of the public Hotel Booking Demand dataset (119,390 booking observations from a resort and city hotel). The project is designed to demonstrate:
 
 - Source acquisition, file fingerprinting, schema validation and profiling.
@@ -26,7 +28,7 @@ An end-to-end analysis of the public Hotel Booking Demand dataset (119,390 booki
 
 The project has documented boundaries: ADR × nights is labelled a revenue proxy, not audited revenue; the data does not provide room inventory and cannot support an occupancy or RevPAR claim; historical observations do not describe current hotel operations.
 
-**Status:** the 119,390-record pipeline has been run locally and the automated test suite passed (42 tests). The interactive dashboard is deployed publicly on Render. The Tableau workbook remains a separate deliverable and is not claimed as complete.
+**Status:** the full pipeline was run locally against 119,390 booking records and the automated test suite passed (42 tests). The interactive dashboard is deployed publicly on Render. The Tableau workbook remains a separate deliverable and is not claimed as complete.
 
 ## Additional project tracks
 
@@ -46,25 +48,25 @@ The following projects are in the development queue. Their descriptions are scop
 
 Python 3.11 or newer is recommended.
 
-\`\`\`powershell
+```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -m pytest -q
-\`\`\`
+```
 
 Run the flagship pipeline:
 
-\`\`\`powershell
+```powershell
 .\.venv\Scripts\python.exe -m hotel_demand.pipeline --verbose
-\`\`\`
+```
 
-The pipeline downloads the historical CSV if it is not already present under \`data/raw/\`. Generated databases, extracts, reports and charts are written beneath the flagship project's \`outputs/\` directory and excluded from Git.
+The pipeline downloads the historical CSV if it is not already present under `data/raw/`. Generated databases, extracts, reports and charts are written beneath the flagship project's `outputs/` directory and excluded from Git.
 
 ## Repository map
 
-\`\`\`text
+```text
 .
 ├── projects/
 │   └── 01-hotel-booking-intelligence/
@@ -73,10 +75,10 @@ The pipeline downloads the historical CSV if it is not already present under \`d
 │       └── README.md
 ├── src/hotel_demand/     # modular source, cleaning, metrics, stats, SQL, outputs
 ├── tests/                # unit, statistical, SQL and integration tests
-├── docs/                 # portfolio-level documentation
+├── docs/                 # portfolio website
 ├── requirements.txt
 └── pyproject.toml
-\`\`\`
+```
 
 ## Source and attribution
 
@@ -88,4 +90,10 @@ The CSV used by the pipeline is a public mirror in the TidyTuesday repository. D
 
 ## Professional learning
 
-Suresh has completed the Google Data Analytics Professional Certificate and additional Google/Coursera coursework in statistics, data science, data communication, and machine learning. Certificates are training evidence; this portfolio is intended to provide separate, practical evidence of analytical work.
+- Google Data Analytics Professional Certificate — completed 23 November 2025.
+- The Power of Statistics — completed 21 November 2026.
+- Foundations of Data Science — completed 21 November 2026.
+- Go Beyond the Numbers: Translate Data into Insights — completed 21 November 2026.
+- The Nuts and Bolts of Machine Learning — completed 21 November 2026.
+
+Certificates are training evidence; this portfolio provides separate, practical evidence of analytical work.

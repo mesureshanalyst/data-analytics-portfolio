@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Hotel case study</title><meta name="description" content="Suresh Gautam’s data analytics portfolio project.">
+<link rel="stylesheet" href="style.css"></head><body><header><nav aria-label="Main navigation">
+<a href="index.html">Portfolio</a><a href="index.html#projects">Projects</a>
+<a href="index.html#skills">Skills</a><a href="index.html#contact">Contact</a></nav></header>
+<main><h1>Hotel Booking & Revenue Intelligence</h1>
+<section class="panel"><h2>Business question</h2><p>How do booking demand, cancellations and revenue proxies vary by hotel, period and segment?</p>
+<h2>Data and provenance</h2><p>Historical Portuguese hotel reservations, 119,390 observations. Antonio et al. (2019), <a href="https://doi.org/10.1016/j.dib.2018.11.126">Data in Brief</a>. Pipeline source is the TidyTuesday mirror.</p>
+<h2>Preparation and analysis</h2><p>Python validates the schema, preserves rows and flags anomalies. SQLite queries aggregate bookings and cancellation outcomes. Statistical comparisons describe uncertainty.</p>
+<h2>Findings</h2><p>The pipeline reports 44,224 cancellations, or 37.04% of bookings. The estimated completed-stay room revenue proxy is 25,996,324.21. This is not audited revenue.</p>
+<h2>Interactive reporting</h2><p><a href=https://hotel-booking-intelligence.onrender.com>Open the hotel dashboard on Render</a></p><h2>Tableau</h2><p>Five dashboard designs cover executive scorecard, demand, booking mix, cancellations and data reliability. Desktop opening and rendering remain under review. Public dashboard links are pending.</p>
+<h2>Limitations</h2><p>No daily room inventory or costs are available. These historical observations cannot establish causation, occupancy or profit.</p>
+<h2>Reproduce</h2><p>Run the documented hotel pipeline from the repository root and compare the generated SQL and KPI outputs.</p>
+<a href="https://github.com/mesureshanalyst/data-analytics-portfolio/tree/main/projects/01-hotel-booking-intelligence">Project repository</a></section><figure><img loading="lazy" src="assets/chart-1.svg" alt="Bookings by month"><figcaption>Python pipeline summary</figcaption></figure><figure><img loading="lazy" src="assets/chart-2.svg" alt="Bookings by hotel"><figcaption>Python pipeline summary</figcaption></figure><figure><img loading="lazy" src="assets/chart-3.svg" alt="Bookings by segment"><figcaption>Python pipeline summary</figcaption></figure><figure><img loading="lazy" src="assets/chart-4.svg" alt="Bookings by lead time"><figcaption>Python pipeline summary</figcaption></figure><figure><img loading="lazy" src="assets/chart-5.svg" alt="Bookings by country"><figcaption>Python pipeline summary</figcaption></figure></main><footer>Data analytics portfolio · Portfolio</footer></body></html>

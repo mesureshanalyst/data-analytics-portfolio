@@ -21,3 +21,4 @@ jobs:
       - run: pip install -e .
       - run: python -m compileall -q src tests
       - run: pytest -q
+      - run: pytest -q tests/test_portfolio_smoke.py

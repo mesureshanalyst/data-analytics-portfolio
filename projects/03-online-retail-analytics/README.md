@@ -1,35 +1,53 @@
 # 03 | Online Retail & Customer Analytics
 
-## Objective
+## Question and source
 
-Analyse Online Retail II transactions to understand sales patterns, returns, country mix, product performance and customer value using recency, frequency and monetary (RFM) measures.
+How do recorded positive sales and repeat purchases vary over time and by
+country? The historical [UCI Online Retail II](https://doi.org/10.24432/C5CG6D)
+dataset describes one UK online retailer. Cite D. Chen, UCI, under CC BY 4.0.
+The [source page](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+provides the original documentation.
 
-## Dataset and attribution
+## Reproduce
 
-Chen, D. (2012). *Online Retail II*. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D  
-Dataset page: https://archive.ics.uci.edu/dataset/502/online+retail+ii  
-The UCI page describes a two-year dataset with 1,067,371 instances and CC BY 4.0 terms. Cite the creator and repository when reusing it.
-
-The UCI Python client is supported as an optional dependency. A local CSV can also be supplied. The source distributes the dataset in spreadsheet form; convert the relevant sheet to CSV for local mode.
-
-## Run
-
-```bash
-pip install 'ucimlrepo>=0.0.7'
-python -m online_retail.analysis --download
-# or
-python -m online_retail.analysis --input path/to/online_retail_II.csv
+```powershell
+.\.venv\Scripts\python.exe -m portfolio_data.download retail
+.\.venv\Scripts\python.exe -m online_retail.analysis --input data/raw/portfolio_0208/retail.zip
+.\.venv\Scripts\python.exe -m pytest -q tests/test_online_retail.py
 ```
 
-## Method
+The official ZIP contains `online_retail_II.xlsx`. Both documented year sheets
+are read. Local XLSX and CSV input also work. Raw files and generated
+`outputs/` are ignored by Git. Use `--as-of YYYY-MM-DD` to set the exclusive
+RFM cutoff. Full workbook ingestion requires substantial memory.
 
-- Standardise source column names and parse invoice timestamps.
-- Flag invoices beginning with `C` and negative quantities as returns/cancellations.
-- Positive-sales KPIs exclude return/cancellation rows, non-positive quantities/prices and missing customer IDs.
-- Calculate line sales as quantity × unit price.
-- Summarise sales by month, country and product.
-- Calculate customer recency (days since last purchase), frequency (distinct invoices) and monetary value (positive line sales).
+## Definitions and outputs
 
-## Limitations
+Each source row is an invoice line. `classified_lines.csv` retains all rows
+with cancellation, negative quantity, price, customer, date and known
+adjustment-code flags. Cancellation or negative quantity takes precedence.
+Positive sales exclude invalid dates, nonpositive prices and known adjustments.
+Unidentified positive lines remain in sales totals but not customer metrics.
+The adjustment list is conservative and does not identify every non-product.
 
-One historical UK online retailer is not representative of all e-commerce. Sales value is calculated from recorded quantity × unit price and is not audited revenue. RFM segments are descriptive and depend on observation window and scoring method.
+Positive line value is quantity × recorded unit price in GBP before returns.
+It is not audited revenue or profit. RFM uses the last eligible purchase before
+the cutoff, distinct invoices and positive line value. Cohorts use the first
+observed purchase month, with distinct active customers divided by the original
+cohort size. Missing history before the dataset begins can distort acquisition.
+The outputs include country, product, monthly, RFM, cohort and reconciliation
+tables, metadata, a chart and an executive report.
+
+## Executed result
+
+The official workbook contained 1,067,371 lines. The run classified 1,037,151
+positive lines, 22,951 returns or cancellations and 7,269 excluded lines.
+Gross positive line value was GBP 20,132,991.08. The pipeline records the
+download fingerprint and sheet names. Results describe this historical source.
+
+## Interview practice
+
+Why do invoices and lines differ? An invoice can contain several products.
+Count distinct invoices for frequency, and sum line values for monetary value.
+Why can a cohort appear to retain fewer customers late in the series?
+Later cohorts have shorter observed follow-up and require careful comparison.

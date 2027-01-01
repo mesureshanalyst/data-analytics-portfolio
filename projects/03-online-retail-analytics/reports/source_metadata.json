@@ -1,0 +1,29 @@
+{
+  "source": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+  "file": "retail.zip",
+  "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "bytes": 45622418,
+  "read_at_utc": "2027-01-01T13:00:45.933857+00:00",
+  "sheets": [
+    "Year 2009-2010",
+    "Year 2010-2011"
+  ],
+  "original_columns": [
+    "Invoice",
+    "StockCode",
+    "Description",
+    "Quantity",
+    "InvoiceDate",
+    "Price",
+    "Customer ID",
+    "Country",
+    "source_sheet"
+  ],
+  "rows": 1067371,
+  "class_counts": {
+    "excluded": 7269,
+    "positive_sale": 1037151,
+    "return_or_cancellation": 22951
+  },
+  "snapshot_exclusive": "2011-12-10 00:00:00"
+}

@@ -26,6 +26,23 @@ Generate an explicitly synthetic randomised experiment and demonstrate sample-si
 ## 08 — SQL Business Casebook
 A set of portable SQL patterns for revenue aggregation, ranking, retention cohorts, rolling metrics and cancellation analysis. Includes a small synthetic seed schema and questions/expected interpretation.
 
+## Implementation status
+
+Projects 02–08 have been executed locally. See
+[the implementation status](docs/PROJECTS_02_08_IMPLEMENTATION_STATUS.md) for
+commands, results and remaining validation. Project 02 uses World Bank WDI.
+Projects 06–08 use explicitly synthetic educational data.
+
+| Project | Workflow |
+| --- | --- |
+| [02](projects/02-portugal-economic-intelligence/README.md) | Paginated WDI retrieval and annual changes |
+| [03](projects/03-online-retail-analytics/README.md) | Full UCI workbook, reconciliation, RFM and cohorts |
+| [04](projects/04-portuguese-bank-marketing/README.md) | Full additional variant, random and temporal evaluation |
+| [05](projects/05-telecom-customer-churn/README.md) | Grouped holdout, logistic and forest comparisons |
+| [06](projects/06-data-quality-framework/README.md) | Seeded defects and row-level rule reports |
+| [07](projects/07-ab-testing/README.md) | Fixed-horizon inference, power and SRM |
+| [08](projects/08-sql-business-casebook/README.md) | SQLite casebook and golden results |
+
 ## Completion gates
 
 1. Source and terms reviewed.

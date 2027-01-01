@@ -27,19 +27,20 @@ The project has documented boundaries: ADR × nights is labelled a revenue proxy
 
 **Status:** implementation and validation package prepared; full local execution and Tableau workbook review are required before marking every deliverable complete.
 
-## Additional project tracks
+## Additional case studies
 
-The following projects are in the development queue. Their descriptions are scope definitions, not claims that finished analyses already exist.
+The following workflows were executed locally. Reports and charts are linked
+from each project. Fresh-environment validation and publication remain pending.
 
-| Project | Business domain | Planned analytical evidence | Status |
-|---|---|---|---|
-| 02. Portugal Economic Intelligence | Economics | Eurostat API, time series, revisions, indicator definitions | Planned |
-| 03. Online Retail & Customer Analytics | E-commerce | Transactions, returns, RFM, cohort analysis | Planned |
-| 04. Portuguese Bank Marketing | Financial services | Campaign analytics, leakage-safe modelling | Planned |
-| 05. Telecom Customer Churn | Telecommunications | Imbalanced classification, threshold selection | Planned |
-| 06. Data Quality & Reliability | Analytics engineering | Validation rules, data contracts, monitoring | Planned |
-| 07. Experimentation & A/B Testing | Product analytics | Power, confidence intervals, effect sizes | Planned |
-| 08. SQL Business Casebook | Business intelligence | Relational modelling and advanced SQL cases | Planned |
+| Project | Evidence | Status |
+|---|---|---|
+| [02. Portugal Economic Intelligence](projects/02-portugal-economic-intelligence/README.md) | World Bank API, national indicators and revisions | Implemented, locally tested |
+| [03. Online Retail & Customer Analytics](projects/03-online-retail-analytics/README.md) | UCI Online Retail II, reconciliation, RFM and cohorts | Implemented, locally tested |
+| [04. Portuguese Bank Marketing](projects/04-portuguese-bank-marketing/README.md) | UCI full additional variant, temporal evaluation | Implemented, locally tested |
+| [05. Telecom Customer Churn](projects/05-telecom-customer-churn/README.md) | UCI Iranian Churn, grouped evaluation and sensitivity | Implemented, locally tested |
+| [06. Data Quality & Reliability](projects/06-data-quality-framework/README.md) | Synthetic booking rules and row-level issues | Implemented, locally tested |
+| [07. A/B Testing & Experiment Analysis](projects/07-ab-testing/README.md) | Synthetic power, intervals and allocation checks | Implemented, locally tested |
+| [08. SQL Business Casebook](projects/08-sql-business-casebook/README.md) | Synthetic SQLite queries and golden tests | Implemented, locally tested |
 
 ## Reproducible setup
 

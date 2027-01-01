@@ -1,5 +1,7 @@
 # 02 | Portugal Economic Intelligence
 
+**Python implementation** [`src/portugal_economy/`](../../src/portugal_economy/)
+
 ## Business question
 
 How have Portugal's growth, inflation and unemployment evolved nationally?

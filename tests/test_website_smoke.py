@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import re
 
-from portfolio_data.site import PROJECTS, render_report
+from portfolio_data.site import PROJECTS, REPO, SOURCES, render_report
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -25,15 +25,21 @@ def test_local_site_links():
     docs = ROOT / "docs"
     pages = list(docs.glob("*.html"))
     assert len(pages) >= 8
+    parsed = {}
     for page in pages:
         parser = Links()
         parser.feed(page.read_text(encoding="utf-8"))
+        parsed[page.resolve()] = parser
+    for page in pages:
+        parser = parsed[page.resolve()]
         for link in parser.paths:
             url = urlsplit(link)
-            if not url.scheme and url.path:
-                assert (page.parent / unquote(url.path)).is_file(), (page.name, link)
-            elif not url.scheme and url.fragment and page.name.startswith(("project-", "projects-")):
-                assert unquote(url.fragment) in parser.ids, (page.name, link)
+            if url.scheme or url.netloc:
+                continue
+            target = (page.parent / unquote(url.path)).resolve() if url.path else page.resolve()
+            assert target.is_file(), (page.name, link)
+            if url.fragment and target in parsed:
+                assert unquote(url.fragment) in parsed[target].ids, (page.name, link)
 
 
 def test_report_markdown_is_structured_and_escaped():
@@ -56,13 +62,16 @@ def test_case_study_pages_match_reports_and_navigation():
         assert '<nav aria-label="Main navigation">' in html
         assert 'href="analytics.css"' in html
         assert 'href="projects-02-08.html"' in html
+        assert f'{REPO}/tree/main/projects/{slug}' in html
+        assert f'{REPO}/tree/main/src/{SOURCES[slug[:2]]}' in html
+        assert f'href="{filename}"' in (docs / "index.html").read_text(encoding="utf-8")
         assert 'name="viewport"' in html
         assert "<pre>" not in html
 
 
 def test_case_study_stylesheet_assets():
     docs = ROOT / "docs"
-    css = (docs / "analytics.css").read_text(encoding="utf-8")
+    css = "\n".join(path.read_text(encoding="utf-8") for path in docs.glob("*.css"))
     for path in re.findall(r"url\([\"']?([^)'\"]+)", css):
         if not urlsplit(path).scheme:
             assert (docs / unquote(path)).is_file(), path

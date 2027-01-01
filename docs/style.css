@@ -242,3 +242,29 @@ h1 em, h2 em { color: #78964e; font-style: normal; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+.portfolio-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 30px);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.portfolio-card h3 {
+  margin: 0 0 10px;
+  color: var(--forest);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+.portfolio-card h3 a { text-decoration: none; }
+.portfolio-card h3 a:hover, .portfolio-card h3 a:focus-visible { text-decoration: underline; }
+.portfolio-card p:not(.panel-label) { color: var(--muted); font-size: .9rem; }
+.portfolio-card .text-link { margin-top: auto; }
+.portfolio-overview { margin: 24px 0 0; }

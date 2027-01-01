@@ -1,5 +1,7 @@
 # 07 | A/B Testing & Experiment Analysis
 
+**Python implementation** [`src/experimentation/`](../../src/experimentation/)
+
 **Synthetic educational experiment — no real product outcomes.**
 
 ## Question and method

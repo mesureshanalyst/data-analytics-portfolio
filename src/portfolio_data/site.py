@@ -22,6 +22,11 @@ PROJECTS = {
 CHARTS = {"02": "portugal_macro_indicators.png", "03": "monthly_sales.png",
           "04": "model_comparison.png", "05": "model_comparison.png",
           "06": "rule_failures.png", "07": "sample_size_sensitivity.png"}
+SOURCES = {
+    "02": "portugal_economy", "03": "online_retail", "04": "bank_marketing",
+    "05": "telecom_churn", "06": "data_quality", "07": "experimentation",
+    "08": "sql_casebook",
+}
 
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).enable("table")
 
@@ -46,7 +51,7 @@ def page(title: str, body: str) -> str:
 <header><nav aria-label="Main navigation"><a class="brand" href="index.html">Suresh Gautam</a>
 <a href="projects-02-08.html">Case studies</a><a href="{REPO}">Repository</a></nav></header>
 <main id="main">{body}</main>
-<footer>Personal analytics portfolio</footer></body></html>"""
+<footer>© 2027 Suresh Gautam · Personal analytics portfolio</footer></body></html>"""
 
 
 def main() -> None:
@@ -57,6 +62,7 @@ def main() -> None:
         text = report.read_text(encoding="utf-8")
         filename = f"project-{slug[:2]}.html"
         link = f"{REPO}/tree/main/projects/{slug}"
+        source = f"{REPO}/tree/main/src/{SOURCES[slug[:2]]}"
         chart_html = ""
         if slug[:2] in CHARTS:
             asset_dir = DOCS / "assets"
@@ -69,7 +75,8 @@ def main() -> None:
                 f'<article class="case-study">{chart_html}'
                 f'<div class="report">{render_report(text)}</div></article>'
                 f'<nav class="case-actions" aria-label="Case study links">'
-                f'<a href="{link}">Project documentation and code</a>'
+                f'<a href="{link}">Project documentation and reports</a>'
+                f'<a href="{source}">Python implementation</a>'
                 '<a href="projects-02-08.html">All case studies</a></nav>')
         (DOCS / filename).write_text(page(title, body), encoding="utf-8")
         cards.append(f'<article><h2><a href="{filename}">{escape(title)}</a></h2><p>{escape(description)}</p></article>')

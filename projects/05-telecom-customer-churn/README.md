@@ -1,5 +1,7 @@
 # 05 | Telecom Customer Churn
 
+**Python implementation** [`src/telecom_churn/`](../../src/telecom_churn/)
+
 ## Question and source
 
 Can first-nine-month customer activity rank churn at month 12?

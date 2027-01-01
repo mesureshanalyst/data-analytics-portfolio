@@ -1,5 +1,7 @@
 # 04 | Portuguese Bank Marketing
 
+**Python implementation** [`src/bank_marketing/`](../../src/bank_marketing/)
+
 ## Question and source
 
 How well can pre-call information rank likely term-deposit responses in a

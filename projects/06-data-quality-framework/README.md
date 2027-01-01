@@ -1,5 +1,7 @@
 # 06 | Data Quality & Reliability Framework
 
+**Python implementation** [`src/data_quality/`](../../src/data_quality/)
+
 **Synthetic educational data — not real customer data.**
 
 ## Question

@@ -1,5 +1,7 @@
 # 03 | Online Retail & Customer Analytics
 
+**Python implementation** [`src/online_retail/`](../../src/online_retail/)
+
 ## Question and source
 
 How do recorded positive sales and repeat purchases vary over time and by

@@ -1,5 +1,7 @@
 # 08 | SQL Business Casebook
 
+**Python implementation** [`src/sql_casebook/`](../../src/sql_casebook/)
+
 **Synthetic educational data only.** No records describe real customers.
 
 ## Business questions

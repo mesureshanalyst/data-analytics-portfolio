@@ -1,0 +1,856 @@
+{
+  "country": "PRT",
+  "indicators": {
+    "gdp_growth_pct": "NY.GDP.MKTP.KD.ZG",
+    "inflation_pct": "FP.CPI.TOTL.ZG",
+    "unemployment_pct": "SL.UEM.TOTL.ZS"
+  },
+  "labels": {
+    "gdp_growth_pct": "GDP growth, annual %",
+    "inflation_pct": "Consumer-price inflation, annual %",
+    "unemployment_pct": "Unemployment, % of labour force, modelled ILO estimate"
+  },
+  "retrieved_at_utc": "2027-01-01T12:57:56.186713+00:00",
+  "start_year": 2000,
+  "end_year": 2027,
+  "requests": {
+    "gdp_growth_pct": {
+      "url": "https://api.worldbank.org/v2/country/PRT/indicator/NY.GDP.MKTP.KD.ZG",
+      "parameters": {
+        "format": "json",
+        "date": "2000:2027",
+        "per_page": 1000,
+        "source": 2
+      },
+      "pages": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 1000,
+          "total": 26,
+          "sourceid": "2",
+          "lastupdated": "2026-12-16"
+        }
+      ],
+      "missing_years": [
+        2026,
+        2027
+      ],
+      "null_years": []
+    },
+    "inflation_pct": {
+      "url": "https://api.worldbank.org/v2/country/PRT/indicator/FP.CPI.TOTL.ZG",
+      "parameters": {
+        "format": "json",
+        "date": "2000:2027",
+        "per_page": 1000,
+        "source": 2
+      },
+      "pages": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 1000,
+          "total": 26,
+          "sourceid": "2",
+          "lastupdated": "2026-12-16"
+        }
+      ],
+      "missing_years": [
+        2026,
+        2027
+      ],
+      "null_years": []
+    },
+    "unemployment_pct": {
+      "url": "https://api.worldbank.org/v2/country/PRT/indicator/SL.UEM.TOTL.ZS",
+      "parameters": {
+        "format": "json",
+        "date": "2000:2027",
+        "per_page": 1000,
+        "source": 2
+      },
+      "pages": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 1000,
+          "total": 26,
+          "sourceid": "2",
+          "lastupdated": "2026-12-16"
+        }
+      ],
+      "missing_years": [
+        2026,
+        2027
+      ],
+      "null_years": []
+    }
+  },
+  "observations": [
+    {
+      "year": 2000,
+      "value": 3.81617657731948,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2001,
+      "value": 1.94367213427915,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2002,
+      "value": 0.770924781247714,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2003,
+      "value": -0.930520535883375,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2004,
+      "value": 1.78873603394156,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2005,
+      "value": 0.781847561228005,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2006,
+      "value": 1.62503431125218,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2007,
+      "value": 2.50657937751231,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2008,
+      "value": 0.31924782538087,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2009,
+      "value": -3.12207826048319,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2010,
+      "value": 1.73762502266732,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2011,
+      "value": -1.71352744238099,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2012,
+      "value": -4.05090263612399,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2013,
+      "value": -0.984108111360641,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2014,
+      "value": 0.741391945482931,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2015,
+      "value": 1.58979855410762,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2016,
+      "value": 2.00414077747597,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2017,
+      "value": 3.31471958277139,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2018,
+      "value": 2.94628393170102,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2019,
+      "value": 2.74568479564236,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2020,
+      "value": -8.20463201239903,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2021,
+      "value": 5.55875672070374,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2022,
+      "value": 6.98584184703938,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2023,
+      "value": 3.09997951699459,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2024,
+      "value": 2.69743424086417,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2025,
+      "value": 1.88397022250422,
+      "indicator_name": "GDP growth (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "NY.GDP.MKTP.KD.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2000,
+      "value": 2.85303039287155,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2001,
+      "value": 4.36990330551791,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2002,
+      "value": 3.60034658290915,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2003,
+      "value": 3.21899090682895,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2004,
+      "value": 2.36536204097299,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2005,
+      "value": 2.27716394887838,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2006,
+      "value": 3.1076654587105,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2007,
+      "value": 2.45396528138746,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2008,
+      "value": 2.58850657657955,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2009,
+      "value": -0.835530021504156,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2010,
+      "value": 1.40257289895372,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2011,
+      "value": 3.6530110043073,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2012,
+      "value": 2.77333854051576,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2013,
+      "value": 0.274416666666663,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2014,
+      "value": -0.278153367467428,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2015,
+      "value": 0.487938623904719,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2016,
+      "value": 0.607397074641718,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2017,
+      "value": 1.36861411643481,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2018,
+      "value": 0.993715683468233,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2019,
+      "value": 0.338178410046124,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2020,
+      "value": -0.0124383299576209,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2021,
+      "value": 1.26565719069043,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2022,
+      "value": 7.83269124233323,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2023,
+      "value": 4.3112819189868,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2024,
+      "value": 2.41613187791875,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2025,
+      "value": 2.33601620316701,
+      "indicator_name": "Inflation, consumer prices (annual %)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "FP.CPI.TOTL.ZG",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2000,
+      "value": 3.806,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2001,
+      "value": 3.829,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2002,
+      "value": 4.497,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2003,
+      "value": 6.132,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2004,
+      "value": 6.319,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2005,
+      "value": 7.582,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2006,
+      "value": 7.649,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2007,
+      "value": 7.965,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2008,
+      "value": 7.553,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2009,
+      "value": 9.432,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2010,
+      "value": 10.771,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2011,
+      "value": 12.715,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2012,
+      "value": 15.509,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2013,
+      "value": 16.237,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2014,
+      "value": 13.88,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2015,
+      "value": 12.405,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2016,
+      "value": 11.058,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2017,
+      "value": 8.878,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2018,
+      "value": 6.966,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2019,
+      "value": 6.422,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2020,
+      "value": 6.85,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2021,
+      "value": 6.712,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2022,
+      "value": 6.138,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2023,
+      "value": 6.498,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2024,
+      "value": 6.5,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    },
+    {
+      "year": 2025,
+      "value": 6.164,
+      "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "country_name": "Portugal",
+      "country_code": "PRT",
+      "indicator_code": "SL.UEM.TOTL.ZS",
+      "observation_state": "observed"
+    }
+  ],
+  "source": "World Bank Indicators API, WDI source 2",
+  "indicator_definitions": {
+    "NY.GDP.MKTP.KD.ZG": {
+      "id": "NY.GDP.MKTP.KD.ZG",
+      "name": "GDP growth (annual %)",
+      "unit": "",
+      "source": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "sourceNote": "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator denotes the percentage change over each previous year of the constant price (base year 2015) series in United States dollars.",
+      "sourceOrganization": "Country official statistics, National Statistical Organizations and/or Central Banks;\nNational Accounts data files, Organisation for Economic Co-operation and Development (OECD);\nStaff estimates, World Bank (WB)",
+      "topics": [
+        {
+          "id": "3",
+          "value": "Economy & Growth"
+        }
+      ]
+    },
+    "FP.CPI.TOTL.ZG": {
+      "id": "FP.CPI.TOTL.ZG",
+      "name": "Inflation, consumer prices (annual %)",
+      "unit": "",
+      "source": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "sourceNote": "Inflation as measured by the consumer price index reflects the annual percentage change in the cost to the average consumer of acquiring a basket of goods and services that may be fixed or changed at specified intervals, such as yearly.",
+      "sourceOrganization": "International Financial Statistics database, International Monetary Fund (IMF)",
+      "topics": [
+        {
+          "id": "3",
+          "value": "Economy & Growth"
+        },
+        {
+          "id": "7",
+          "value": "Financial Sector "
+        }
+      ]
+    },
+    "SL.UEM.TOTL.ZS": {
+      "id": "SL.UEM.TOTL.ZS",
+      "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+      "unit": "",
+      "source": {
+        "id": "2",
+        "value": "World Development Indicators"
+      },
+      "sourceNote": "Unemployment refers to the share of the labor force that is without work but available for and seeking employment.",
+      "sourceOrganization": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026",
+      "topics": [
+        {
+          "id": "4",
+          "value": "Education "
+        },
+        {
+          "id": "10",
+          "value": "Social Protection & Labor"
+        }
+      ]
+    }
+  }
+}

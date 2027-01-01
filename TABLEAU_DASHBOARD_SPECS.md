@@ -15,10 +15,29 @@ These are implementation blueprints. Do not claim a Tableau workbook is complete
 **Required footnote:** revenue is a proxy; occupancy is not calculated due to missing inventory denominator.
 
 ## 02 Portugal Economic Intelligence
-Three aligned time-series panels: GDP growth, inflation, unemployment. Add source, retrieval date, indicator codes and caveat that data is national, not Madeira-specific.
+Use the generated portugal_indicators.csv with year and the three percentage
+series. Show separate panels, year filters, World Bank attribution and retrieval
+date. Unemployment is modelled. National data is not Madeira-specific.
 
 ## 03 Online Retail
-Executive sales, month trend, country mix, top product categories, customer RFM scatter/table. Clearly label positive transaction sales and returns/cancellations separately.
+Use monthly_sales.csv, country_sales.csv, product_sales.csv, customer_rfm.csv
+and cohort_retention.csv. Show recorded positive line value in GBP before
+returns. Filter by month or country only where the source table supports it.
+
+## 04–08
+
+These are build specifications. No additional Tableau workbooks are claimed.
+
+| Project | Generated data | Suggested view and caveat |
+|---|---|---|
+| 04 | model_metrics.csv, response_by_*.csv | Compare held-out average precision and prevalence. Historical campaign, no causal estimate. |
+| 05 | model_metrics.csv, importance CSVs | Compare grouped holdout metrics. Sensitivity fields are ambiguous. |
+| 06 | quality_report.csv, row_issues.csv | Failed rows by rule and severity. Synthetic data, multiple failures per row. |
+| 07 | planning_sensitivity.csv, synthetic_ab_test_results.csv | Sample size by effect and allocation. Synthetic fixed-horizon assumptions. |
+| 08 | SQL runner query CSVs | Monthly sales, category ranks and cohorts. All values are synthetic. |
+
+Use the project README and data dictionary for precise definitions. Validate
+any future workbook in Tableau before describing it as published.
 
 ## Dashboard design rules
 Use consistent typography, accessible contrast, restrained colour, descriptive titles, metric definitions, units, source notes, updated date and clear empty-state handling. Avoid 3D charts and misleading truncated axes.

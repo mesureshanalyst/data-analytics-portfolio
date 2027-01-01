@@ -22,6 +22,13 @@ INSERT INTO orders VALUES
 ('O010','C03','2025-04-23','Office',6,8.00,'completed'),
 ('O011','C04','2025-05-01','Technology',1,599.00,'completed'),
 ('O012','C02','2025-05-08','Home',2,39.00,'completed');
+-- Additional lines exercise repeat purchases, equal category totals and zero value.
+INSERT INTO orders VALUES
+('O001','C01','2025-01-03','Office',2,15.00,'completed'),
+('O013','C07','2025-05-12','Home',1,0.00,'completed'),
+('O014','C08','2025-06-02','Tie A',1,50.00,'completed'),
+('O015','C09','2025-06-03','Tie B',2,25.00,'completed'),
+('O016','C01','2025-06-05','Home',1,20.00,'returned');
 
 DROP TABLE IF EXISTS bookings;
 CREATE TABLE bookings (
@@ -50,3 +57,8 @@ INSERT INTO bookings VALUES
 ('B014','Resort Hotel','Direct',14,0,172,3),
 ('B015','Resort Hotel','Direct',19,0,168,4),
 ('B016','Resort Hotel','Direct',25,1,165,5);
+INSERT INTO bookings VALUES
+('B017','City Hotel','Direct',0,0,0,0),
+('B018','Resort Hotel','Corporate',5,0,90,2);
+CREATE INDEX orders_customer_date_idx ON orders(customer_id, order_date);
+CREATE INDEX orders_status_date_idx ON orders(status, order_date);

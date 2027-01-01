@@ -1,23 +1,44 @@
 # 07 | A/B Testing & Experiment Analysis
 
-## Objective
+**Synthetic educational experiment — no real product outcomes.**
 
-Demonstrate a repeatable experiment-analysis workflow: define a metric and hypotheses, plan sample size, estimate conversion rates and confidence intervals, run a two-proportion test, and distinguish statistical from practical significance.
+## Question and method
 
-## Data
+How should a team plan and interpret a fixed-horizon conversion experiment?
+The simulation generates independent Bernoulli outcomes from specified rates.
+It uses a two-sided pooled z-test, Wilson intervals for individual rates and
+a Newcombe score interval for the difference. The effect is reported in
+absolute percentage points and relative lift where the control rate is nonzero.
 
-All observations are generated synthetically with a fixed seed. This case study is a methods demonstration, not evidence about a real product, customer population or company.
+The sample-size approximation assumes a fixed horizon, independent units and
+specified alpha, power and allocation ratio. The planning table varies baseline,
+minimum detectable effect and allocation. Monte Carlo simulations estimate
+rejection frequency under the assumed effect and under the null.
+The sample-ratio diagnostic compares observed assignment counts with the
+planned allocation using a Pearson chi-square statistic. Small expected counts
+need a more suitable exact method.
 
-## Run
+## Reproduce
 
-```bash
-python -m experimentation.ab_test --baseline 0.10 --variant 0.112 --users-per-group 10000
+```powershell
+.\.venv\Scripts\python.exe -m experimentation.ab_test --baseline 0.10 --variant 0.112 --users-per-group 10000 --seed 42
+.\.venv\Scripts\python.exe -m pytest -q tests/test_experimentation.py
 ```
 
-## Method
+Outputs include simulated results, planning sensitivity, a chart and an
+executive report under the ignored project `outputs/` directory.
 
-The script uses independent Bernoulli outcomes, a two-sided two-proportion z-test, Wilson confidence intervals and an approximate two-sided sample-size calculation for a target minimum detectable effect. The assumed baseline rate, variant rate and sample sizes are inputs, not measured company outcomes.
+## Interpretation
 
-## Discussion
+Statistical significance does not establish commercial significance. Set a
+minimum worthwhile effect and guardrail metrics before the experiment.
+Check assignment integrity and exposure logging. Repeated peeking and multiple
+comparisons can inflate false positives. This implementation does not provide
+a sequential testing correction.
 
-Explain random assignment, the unit of randomisation, exposure logging, sample-ratio mismatch, guardrail metrics, multiple testing, peeking, confidence intervals, power and the difference between statistical and commercial significance.
+## Interview practice
+
+Why does a smaller detectable effect require more users? The sample-size
+formula scales approximately with the inverse squared effect. Why check sample
+ratios? Unexpected assignment imbalance can indicate problems with allocation
+or measurement that undermine interpretation.

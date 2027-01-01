@@ -1,14 +1,44 @@
 # 08 | SQL Business Casebook
 
-A portable collection of SQL exercises for analyst interviews and business reporting. Queries target SQLite-compatible SQL unless a file explicitly documents a dialect-specific feature.
+**Synthetic educational data only.** No records describe real customers.
 
-## Topics
+## Business questions
 
-1. Executive sales KPIs and cancellation rate.
-2. Monthly trend and month-over-month change using `LAG`.
-3. Product ranking using `ROW_NUMBER` and `DENSE_RANK`.
-4. Customer first-purchase cohorts and repeat purchase.
-5. Revenue concentration and cumulative contribution.
-6. Hotel booking cancellation segmentation.
+The casebook demonstrates order-line reporting, monthly trends, customer
+retention, concentration and hotel cancellation segmentation. The seed includes
+repeat and one-time buyers, multi-line orders, returns, cancellations, tied
+category totals and zero-value lines.
 
-The seed schema uses explicitly synthetic records. Do not report its values as real commercial results. See `sql/` for the query set and `data_dictionary.md` for table grain and field definitions.
+## Run
+
+```powershell
+.\.venv\Scripts\python.exe -m sql_casebook.runner
+.\.venv\Scripts\python.exe -m pytest -q tests/test_sql_casebook.py
+```
+
+The runner creates an in-memory SQLite database and writes query CSVs and an
+executive report under the ignored project `outputs/` directory. SQLite 3.25
+or newer is required for window functions.
+
+## Catalogue
+
+The [query catalogue](QUERY_CATALOGUE.md) records output columns, interpretation
+and edge cases. The SQL files contain the executable definitions. The
+[data dictionary](data_dictionary.md) describes the two source grains.
+
+Queries aggregate line values before counting orders. Customer cohorts use
+first observed completed purchases. Missing months are not imputed. The
+rolling query uses the last three observed months, which can differ from
+three calendar months when gaps exist.
+
+## Executed result
+
+The seed produced 13 completed orders, 8 customers with completed orders and
+EUR 2,724 in completed line value. Three of the eight customers had multiple
+completed orders. These are synthetic teaching values.
+
+## Interview practice
+
+Why use `COUNT(DISTINCT order_id)`? A multi-line order otherwise counts more
+than once. Why distinguish `ROW_NUMBER` and `DENSE_RANK`? The first assigns
+unique positions, while the second preserves equal ranks for ties.

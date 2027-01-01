@@ -47,7 +47,7 @@ def generate_sample_data(rows: int = 500, seed: int = 42, anomaly_rate: float | 
         elif defect == "channel":
             frame.loc[indexes, "channel"] = "unmapped_channel"
         elif defect == "date_order":
-            frame.loc[indexes, "arrival_date"] = frame.loc[indexes, "booking_date"] - pd.Timedelta("1 day")
+            frame.loc[indexes, "arrival_date"] = frame.loc[indexes, "booking_date"] - pd.Timedelta(1, unit="D")
         elif defect == "status":
             frame.loc[indexes, "status"] = "unknown"
         else:

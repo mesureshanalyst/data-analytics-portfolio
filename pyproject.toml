@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Reproducible business analytics case studies by Suresh Gautam"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["pandas>=2.2,<3.0", "numpy>=1.26,<3.0", "matplotlib>=3.8,<4.0", "requests>=2.32,<3.0", "scipy>=1.13,<2.0", "scikit-learn>=1.5,<2.0", "openpyxl>=3.1,<4.0"]
+dependencies = ["pandas>=2.2,<3.0", "numpy>=1.26,<3.0", "matplotlib>=3.8,<4.0", "requests>=2.32,<3.0", "scipy>=1.13,<2.0", "scikit-learn>=1.5,<2.0", "openpyxl>=3.1,<4.0", "markdown-it-py>=3,<5"]
 
 [project.optional-dependencies]
 datasets = ["ucimlrepo>=0.0.7"]

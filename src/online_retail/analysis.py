@@ -99,12 +99,12 @@ def calculate_rfm(sales: pd.DataFrame, as_of: str | pd.Timestamp | None = None,
     """Compute identified-customer RFM before an exclusive snapshot boundary."""
     if sales.empty or {"customer_id", "invoice", "invoice_date", "line_value"} - set(sales):
         raise ValueError("Nonempty sales with RFM fields required")
-    cutoff = pd.Timestamp(as_of) if as_of is not None else sales.invoice_date.max().normalize() + pd.Timedelta(days=1)
+    cutoff = pd.Timestamp(as_of) if as_of is not None else sales.invoice_date.max().normalize() + pd.Timedelta(1, unit="D")
     if window_days is not None and window_days <= 0:
         raise ValueError("window_days must be positive")
     selected = sales.loc[sales.invoice_date.lt(cutoff) & sales.customer_id.notna()].copy()
     if window_days:
-        selected = selected.loc[selected.invoice_date.ge(cutoff - pd.Timedelta(days=window_days))]
+        selected = selected.loc[selected.invoice_date.ge(cutoff - pd.Timedelta(window_days, unit="D"))]
     if selected.empty:
         raise ValueError("No identified purchases in snapshot window")
     rfm = selected.groupby("customer_id", as_index=False).agg(
@@ -159,7 +159,7 @@ def run(frame: pd.DataFrame, output: Path = Path("outputs/online_retail"),
         table.to_csv(output / f"{name}.csv", index=False)
     data.to_csv(output / "classified_lines.csv", index=False)
     meta = (metadata or {}) | {"class_counts": dict(zip(reconciliation.line_class, reconciliation.rows)),
-                              "snapshot_exclusive": as_of or str(sales.invoice_date.max().normalize() + pd.Timedelta(days=1))}
+                "snapshot_exclusive": as_of or str(sales.invoice_date.max().normalize() + pd.Timedelta(1, unit="D"))}
     (output / "source_metadata.json").write_text(json.dumps(meta, indent=2, default=str), encoding="utf-8")
     fig, ax = plt.subplots(figsize=(11, 5))
     ax.plot(monthly.invoice_month, monthly.sales_value)

@@ -1,7 +1,4 @@
 """Offline integration checks for the additional portfolio workflows."""
-from html.parser import HTMLParser
-from pathlib import Path
-from urllib.parse import urlsplit
 
 import numpy as np
 import pandas as pd
@@ -12,8 +9,6 @@ from experimentation.ab_test import sample_ratio_check, simulate
 from online_retail.analysis import run as retail_run
 from sql_casebook.runner import execute_casebook
 from telecom_churn.analysis import PRIMARY, run as churn_run
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_offline_case_studies(tmp_path):
@@ -38,25 +33,3 @@ def test_offline_case_studies(tmp_path):
     assert simulate(.1, .12, 1000, 7)["users_per_group"] == 1000
     assert sample_ratio_check(50, 50)["p_value"] == 1
     assert execute_casebook()["09_repeat_purchase"][1] == [(8, 3, .375)]
-
-
-class Links(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.paths = []
-
-    def handle_starttag(self, tag, attrs):
-        self.paths.extend(value for key, value in attrs if key in {"href", "src"} and value)
-
-
-def test_local_site_links():
-    docs = ROOT / "docs"
-    pages = list(docs.glob("*.html"))
-    assert len(pages) >= 8
-    for page in pages:
-        parser = Links()
-        parser.feed(page.read_text(encoding="utf-8"))
-        for link in parser.paths:
-            url = urlsplit(link)
-            if not url.scheme and url.path:
-                assert (docs / url.path).is_file(), (page.name, link)

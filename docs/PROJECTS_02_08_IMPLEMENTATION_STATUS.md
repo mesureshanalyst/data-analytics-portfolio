@@ -62,3 +62,16 @@ Live source values can change between runs. The bank workflow uses the
 `bank-additional-full` variant, which differs from the older bank dataset.
 Churn results use a grouped split to keep repeated primary profiles together.
 Synthetic results illustrate methods and do not describe real businesses.
+
+## Website follow-up
+
+The case-study generator now renders CommonMark with tables and escaped raw
+HTML. The shared case-study stylesheet supports narrow screens, keyboard focus,
+and readable tables. Website smoke tests check local links, navigation, images,
+stylesheets and agreement between reports and generated pages.
+
+On Windows, Python 3.11.18 passed 74 full-suite tests and 4 website smoke tests.
+Python 3.12.10 passed all 4 website smoke tests. Its full suite reported
+70 passed and 4 failed because Windows Application Control blocked the
+scikit-learn `_liblinear` DLL. No system policy was changed. The Linux
+GitHub Actions matrix provides an independent check of both versions.

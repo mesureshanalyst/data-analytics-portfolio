@@ -88,6 +88,7 @@ Files included in the feature-branch delivery, relative to the repository root.
 - `tests/test_online_retail.py`
 - `tests/test_portfolio_smoke.py`
 - `tests/test_portugal_economy.py`
+- `tests/test_website_smoke.py`
 - `tests/test_sql_casebook.py`
 - `tests/test_telecom_churn.py`
 - `docs/analytics.css`
